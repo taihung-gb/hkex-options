@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKEX 恒指期權量化策略終端 v2.0 (4合1全天候版)</title>
+  <title>HKEX 恒指期權量化策略終端 v2.1 (4策略對比版)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -22,7 +22,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-        <h1 class="text-lg font-bold tracking-tight text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v2.0</span></h1>
+        <h1 class="text-lg font-bold tracking-tight text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v2.1</span></h1>
         <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
           模擬預覽模式 (2027-01 合約)
         </span>
@@ -38,10 +38,10 @@
     </div>
   </header>
 
-  <!-- 策略模式選擇列（4 合 1 切換） -->
+  <!-- 策略模式選擇列（4 合 1 切換 + 一鍵終極對比鍵） -->
   <section class="bg-slate-950 border-b border-slate-800 px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 items-center">
         <button onclick="setStrategy('DEBIT_CALL')" id="btn-DEBIT_CALL" class="px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300 hover:border-emerald-500 transition-all strat-btn-active">
           📈 買方牛市 (Debit Call)
         </button>
@@ -53,6 +53,10 @@
         </button>
         <button onclick="setStrategy('CREDIT_CALL')" id="btn-CREDIT_CALL" class="px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300 hover:border-amber-500 transition-all">
           🛡️ 賣方熊市收租 (Credit Call)
+        </button>
+        <span class="text-slate-700 hidden sm:inline">|</span>
+        <button onclick="openCompareView()" id="btn-COMPARE" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400 shadow-lg shadow-indigo-900/40 transition-all">
+          ⚖️ 一鍵對比 4 大策略
         </button>
       </div>
       <div id="strategyDesc" class="text-xs text-slate-400">
@@ -105,10 +109,11 @@
   <!-- 導航 Tabs -->
   <nav class="bg-slate-900 border-b border-slate-800 px-4">
     <div class="max-w-7xl mx-auto flex gap-6 text-sm overflow-x-auto">
-      <button onclick="switchTab('scanner')" id="tab-scanner" class="py-3 tab-active whitespace-nowrap">1. 價差掃描器 (Spread Scanner)</button>
-      <button onclick="switchTab('oi')" id="tab-oi" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">2. 大戶 OI 雷達 & 衝突審計</button>
-      <button onclick="switchTab('execution')" id="tab-execution" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">3. 倉位與落盤執行單</button>
-      <button onclick="switchTab('import')" id="tab-import" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">4. 手動導入兜底 (Phase 1)</button>
+      <button onclick="switchTab('scanner')" id="tab-scanner" class="py-3 tab-active whitespace-nowrap">1. 價差掃描器 (Scanner)</button>
+      <button onclick="switchTab('compare')" id="tab-compare" class="py-3 text-indigo-400 hover:text-indigo-300 font-semibold whitespace-nowrap">2. ⚖️ 4 大策略對比評分</button>
+      <button onclick="switchTab('oi')" id="tab-oi" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">3. 大戶 OI 雷達</button>
+      <button onclick="switchTab('execution')" id="tab-execution" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">4. 倉位與落盤執行單</button>
+      <button onclick="switchTab('import')" id="tab-import" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">5. 手動導入兜底</button>
     </div>
   </nav>
 
@@ -122,23 +127,13 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 id="scannerTitle" class="text-base font-bold text-white">最佳 Debit Call Spread 推薦榜</h2>
-              <p id="scannerSubtitle" class="text-xs text-slate-400">按滑點修正後的淨盈虧比 (R/R) 排序，點擊任意行查看盈虧曲線</p>
+              <p class="text-xs text-slate-400">按滑點修正後的盈虧比／綜合評分排序，點擊任意行查看盈虧曲線</p>
             </div>
             <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300">下月合約</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="text-slate-400 border-b border-slate-800" id="scannerTableHead">
-                <tr>
-                  <th class="py-2 px-2">組合 (Long / Short)</th>
-                  <th class="py-2 px-2">理論成本</th>
-                  <th class="py-2 px-2">含滑點成本</th>
-                  <th class="py-2 px-2">最大盈利</th>
-                  <th class="py-2 px-2">淨盈虧比</th>
-                  <th class="py-2 px-2">平衡勝率</th>
-                  <th class="py-2 px-2">市場隱含勝率</th>
-                </tr>
-              </thead>
+              <thead class="text-slate-400 border-b border-slate-800" id="scannerTableHead"></thead>
               <tbody id="scannerTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
             </table>
           </div>
@@ -158,7 +153,45 @@
       </div>
     </div>
 
-    <!-- TAB 2: 大戶 OI 雷達 -->
+    <!-- TAB 2: 4 大策略終極對比 -->
+    <div id="view-compare" class="hidden space-y-5">
+      <!-- 3 大冠軍卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="compareWinnerCards">
+        <!-- 動態填充：風險最低 / 收穫最高 / 性價比最高 -->
+      </div>
+
+      <!-- 4 策略並列對比表 -->
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-white">4 大策略頭號候選橫向對比表</h2>
+            <p class="text-xs text-slate-400">
+              自動抽出每個策略排名第 1 的最佳組合進行對比 ｜ 
+              <span class="text-indigo-300">性價比指數 = 市場隱含勝率 × (最大盈利 ÷ 最大風險)</span>（數值越高，勝率與賠率平衡越佳）
+            </p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-2">策略類型</th>
+                <th class="py-2.5 px-2">最佳組合</th>
+                <th class="py-2.5 px-2">單組最大風險</th>
+                <th class="py-2.5 px-2">單組最大盈利</th>
+                <th class="py-2.5 px-2">盈虧比 (R/R)</th>
+                <th class="py-2.5 px-2">市場隱含勝率</th>
+                <th class="py-2.5 px-2">性價比指數</th>
+                <th class="py-2.5 px-2 text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 大戶 OI 雷達 -->
     <div id="view-oi" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
@@ -173,7 +206,7 @@
         </div>
         <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/40">
           <div class="text-xs text-amber-300 font-semibold">⚠ 策略匹配建議</div>
-          <div id="oiAdviceText" class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <div class="text-xs text-slate-300 mt-1.5 leading-relaxed">
             買方價差（Debit）應避開直接撞向重 OI 牆；賣方收租（Credit）則適合將 Short 腿佈局在 OI 阻力/支撐牆之外。
           </div>
         </div>
@@ -186,18 +219,18 @@
       </div>
     </div>
 
-    <!-- TAB 3: 倉位與執行單 -->
+    <!-- TAB 4: 倉位與執行單 -->
     <div id="view-execution" class="hidden space-y-4">
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
           <h2 class="text-base font-bold text-white">標準落盤執行指令單 (Execution Ticket)</h2>
-          <span id="execBadge" class="text-xs px-2 py-1 rounded bg-emerald-500/20 text-emerald-300">限價組合單 Limit Combo</span>
+          <span class="text-xs px-2 py-1 rounded bg-emerald-500/20 text-emerald-300">限價組合單 Limit Combo</span>
         </div>
         <div id="executionContent" class="space-y-4 text-sm"></div>
       </div>
     </div>
 
-    <!-- TAB 4: 手動導入兜底 -->
+    <!-- TAB 5: 手動導入兜底 -->
     <div id="view-import" class="hidden space-y-4">
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
         <h2 class="text-base font-bold text-white mb-1">手動導入 HKEX 期權數據（Phase 1 兜底模式）</h2>
@@ -239,10 +272,10 @@
     ];
 
     const STRAT_META = {
-      DEBIT_CALL:  { name: '買方牛市價差 (Debit Call Spread)', desc: '適合睇升：買低行權價 Call + 賣高行權價 Call（以小博大，風險封頂）', isCredit: false, color: '#10b981' },
-      DEBIT_PUT:   { name: '買方熊市價差 (Debit Put Spread)',  desc: '適合睇跌：買高行權價 Put + 賣低行權價 Put（以小博大，風險封頂）', isCredit: false, color: '#f43f5e' },
-      CREDIT_PUT:  { name: '賣方牛市收租 (Credit Put Spread)', desc: '適合睇唔跌／牛皮：賣高行權價 Put + 買低行權價 Put（高勝率收期權金）', isCredit: true,  color: '#38bdf8' },
-      CREDIT_CALL: { name: '賣方熊市收租 (Credit Call Spread)',desc: '適合睇唔升／牛皮：賣低行權價 Call + 買高行權價 Call（高勝率收期權金）', isCredit: true,  color: '#f59e0b' }
+      DEBIT_CALL:  { shortName: '📈 買方牛市 (Debit Call)',  name: '買方牛市價差 (Debit Call Spread)', desc: '適合睇升：買低行權價 Call + 賣高行權價 Call（以小博大，風險封頂）', isCredit: false, color: '#10b981' },
+      DEBIT_PUT:   { shortName: '📉 買方熊市 (Debit Put)',   name: '買方熊市價差 (Debit Put Spread)',  desc: '適合睇跌：買高行權價 Put + 賣低行權價 Put（以小博大，風險封頂）', isCredit: false, color: '#f43f5e' },
+      CREDIT_PUT:  { shortName: '💰 賣方牛市 (Credit Put)',  name: '賣方牛市收租 (Credit Put Spread)', desc: '適合睇唔跌／牛皮：賣高行權價 Put + 買低行權價 Put（高勝率收期權金）', isCredit: true,  color: '#38bdf8' },
+      CREDIT_CALL: { shortName: '🛡️ 賣方熊市 (Credit Call)', name: '賣方熊市收租 (Credit Call Spread)',desc: '適合睇唔升／牛皮：賣低行權價 Call + 買高行權價 Call（高勝率收期權金）', isCredit: true,  color: '#f59e0b' }
     };
 
     let optionChain = JSON.parse(JSON.stringify(DEFAULT_CHAIN));
@@ -274,22 +307,7 @@
     function adjustPut(settle, strike, currentSpot) {
       const diff = currentSpot - baseSpot;
       const callDelta = Math.max(0.05, Math.min(0.95, 0.5 + (baseSpot - strike) / 2000));
-      const putDelta = callDelta - 1;
-      return Math.max(1, Math.round(settle + diff * putDelta));
-    }
-
-    function setStrategy(strat) {
-      currentStrategy = strat;
-      selectedSpread = null;
-      Object.keys(STRAT_META).forEach(k => {
-        const btn = document.getElementById(`btn-${k}`);
-        btn.className = k === strat
-          ? 'px-3 py-1.5 rounded-lg text-xs border transition-all strat-btn-active'
-          : 'px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300 hover:border-slate-500 transition-all';
-      });
-      document.getElementById('strategyDesc').textContent = STRAT_META[strat].desc;
-      document.getElementById('scannerTitle').textContent = `最佳 ${STRAT_META[strat].name} 推薦榜`;
-      runScanner();
+      return Math.max(1, Math.round(settle + diff * (callDelta - 1)));
     }
 
     function getParams() {
@@ -305,7 +323,116 @@
       };
     }
 
-    function runScanner() {
+    // 獨立掃描引擎：可針對任何單一策略輸出排序後的組合清單
+    function scanStrategy(stratKey, p) {
+      const meta = STRAT_META[stratKey];
+      const spreads = [];
+      const activeChain = optionChain.filter(c => Math.abs(c.strike - p.spot) <= 2000);
+
+      for (let i = 0; i < activeChain.length; i++) {
+        for (let j = i + 1; j < activeChain.length; j++) {
+          const low = activeChain[i];
+          const high = activeChain[j];
+          const width = high.strike - low.strike;
+          if (width < 200 || width > p.maxWidth) continue;
+
+          if (stratKey === 'DEBIT_CALL') {
+            if (low.strike < p.spot - 200 || high.strike > p.spot + 1800) continue;
+            const theo = adjustCall(low.callSettle, low.strike, p.spot) - adjustCall(high.callSettle, high.strike, p.spot);
+            if (theo <= 12) continue;
+            const maxRisk = theo + p.slippage;
+            const maxProfit = width - maxRisk;
+            if (maxProfit <= 0) continue;
+            const breakeven = low.strike + maxRisk;
+            const pop = probAbove(p.spot, breakeven);
+            const rr = maxProfit / maxRisk;
+            spreads.push({
+              stratKey, id: `DC-${low.strike}-${high.strike}`, label: `L ${low.strike} / S${high.strike}`,
+              longStrike: low.strike, shortStrike: high.strike, optType: 'Call', width,
+              theo, netVal: maxRisk, maxRisk, maxProfit, rr,
+              breakeven, reqWinRate: (maxRisk / width) * 100, pop,
+              valueScore: (pop / 100) * rr
+            });
+          } else if (stratKey === 'DEBIT_PUT') {
+            if (high.strike > p.spot + 200 || low.strike < p.spot - 1800) continue;
+            const theo = adjustPut(high.putSettle, high.strike, p.spot) - adjustPut(low.putSettle, low.strike, p.spot);
+            if (theo <= 12) continue;
+            const maxRisk = theo + p.slippage;
+            const maxProfit = width - maxRisk;
+            if (maxProfit <= 0) continue;
+            const breakeven = high.strike - maxRisk;
+            const pop = 100 - probAbove(p.spot, breakeven);
+            const rr = maxProfit / maxRisk;
+            spreads.push({
+              stratKey, id: `DP-${high.strike}-${low.strike}`, label: `L ${high.strike} / S${low.strike}`,
+              longStrike: high.strike, shortStrike: low.strike, optType: 'Put', width,
+              theo, netVal: maxRisk, maxRisk, maxProfit, rr,
+              breakeven, reqWinRate: (maxRisk / width) * 100, pop,
+              valueScore: (pop / 100) * rr
+            });
+          } else if (stratKey === 'CREDIT_PUT') {
+            if (high.strike > p.spot || low.strike < p.spot - 1800) continue;
+            const theo = adjustPut(high.putSettle, high.strike, p.spot) - adjustPut(low.putSettle, low.strike, p.spot);
+            const netCredit = theo - p.slippage;
+            if (netCredit < 15) continue;
+            const maxRisk = width - netCredit;
+            if (maxRisk <= 0) continue;
+            const breakeven = high.strike - netCredit;
+            const pop = probAbove(p.spot, breakeven);
+            if (pop < 55) continue;
+            const rr = netCredit / maxRisk;
+            spreads.push({
+              stratKey, id: `CP-${high.strike}-${low.strike}`, label: `S ${high.strike} / L${low.strike}`,
+              shortStrike: high.strike, longStrike: low.strike, optType: 'Put', width,
+              theo, netVal: netCredit, maxRisk, maxProfit: netCredit, rr, roi: rr * 100,
+              breakeven, pop,
+              valueScore: (pop / 100) * rr
+            });
+          } else if (stratKey === 'CREDIT_CALL') {
+            if (low.strike < p.spot || high.strike > p.spot + 1800) continue;
+            const theo = adjustCall(low.callSettle, low.strike, p.spot) - adjustCall(high.callSettle, high.strike, p.spot);
+            const netCredit = theo - p.slippage;
+            if (netCredit < 15) continue;
+            const maxRisk = width - netCredit;
+            if (maxRisk <= 0) continue;
+            const breakeven = low.strike + netCredit;
+            const pop = 100 - probAbove(p.spot, breakeven);
+            if (pop < 55) continue;
+            const rr = netCredit / maxRisk;
+            spreads.push({
+              stratKey, id: `CC-${low.strike}-${high.strike}`, label: `S ${low.strike} / L${high.strike}`,
+              shortStrike: low.strike, longStrike: high.strike, optType: 'Call', width,
+              theo, netVal: netCredit, maxRisk, maxProfit: netCredit, rr, roi: rr * 100,
+              breakeven, pop,
+              valueScore: (pop / 100) * rr
+            });
+          }
+        }
+      }
+
+      if (meta.isCredit) {
+        spreads.sort((a, b) => b.valueScore - a.valueScore);
+      } else {
+        spreads.sort((a, b) => b.rr - a.rr);
+      }
+      return spreads;
+    }
+
+    function setStrategy(strat, targetSpreadId = null) {
+      currentStrategy = strat;
+      selectedSpread = null;
+      Object.keys(STRAT_META).forEach(k => {
+        const btn = document.getElementById(`btn-${k}`); btn.className = k === strat ? 'px-3 py-1.5 rounded-lg text-xs border transition-all strat-btn-active' : 'px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300 hover:border-slate-500 transition-all'; }); document.getElementById('strategyDesc').textContent = STRAT_META[strat].desc; document.getElementById('scannerTitle').textContent = `最佳 ${STRAT_META[strat].name} 推薦榜`;
+      switchTab('scanner');
+      runScanner(targetSpreadId);
+    }
+
+    function openCompareView() {
+      switchTab('compare');
+      renderCompareView(getParams());
+    }
+
+    function runScanner(forceSpreadId = null) {
       const p = getParams();
       const meta = STRAT_META[currentStrategy];
       document.getElementById('spotVal').textContent = p.spot.toLocaleString();
@@ -313,7 +440,6 @@
       safeStorage.set('opt_capital', p.capital);
       safeStorage.set('opt_riskPct', p.riskPct);
 
-      // 更新表頭文字
       document.getElementById('scannerTableHead').innerHTML = meta.isCredit ? `
         <tr>
           <th class="py-2 px-2">組合 (Short / Long)</th>
@@ -334,130 +460,34 @@
           <th class="py-2 px-2">市場隱含勝率</th>
         </tr>`;
 
-      const spreads = [];
-      // 僅掃描現價上下 2000 點內的活躍行權價，提升準確度
-      const activeChain = optionChain.filter(c => Math.abs(c.strike - p.spot) <= 2000);
-
-      for (let i = 0; i < activeChain.length; i++) {
-        for (let j = i + 1; j < activeChain.length; j++) {
-          const low = activeChain[i];
-          const high = activeChain[j];
-          const width = high.strike - low.strike;
-          if (width < 200 || width > p.maxWidth) continue;
-
-          if (currentStrategy === 'DEBIT_CALL') {
-            if (low.strike < p.spot - 200 || high.strike > p.spot + 1800) continue;
-            const pLong = adjustCall(low.callSettle, low.strike, p.spot);
-            const pShort = adjustCall(high.callSettle, high.strike, p.spot);
-            const theo = pLong - pShort;
-            if (theo <= 12) continue;
-            const maxRisk = theo + p.slippage;
-            const maxProfit = width - maxRisk;
-            if (maxProfit <= 0) continue;
-            const breakeven = low.strike + maxRisk;
-            const pop = probAbove(p.spot, breakeven);
-            spreads.push({
-              id: `DC-${low.strike}-${high.strike}`, label: `${low.strike} / ${high.strike}`,
-              longStrike: low.strike, shortStrike: high.strike, optType: 'Call', width,
-              theo, netVal: maxRisk, maxRisk, maxProfit, rr: maxProfit / maxRisk,
-              breakeven, reqWinRate: (maxRisk / width) * 100, pop
-            });
-          } else if (currentStrategy === 'DEBIT_PUT') {
-            if (high.strike > p.spot + 200 || low.strike < p.spot - 1800) continue;
-            const pLong = adjustPut(high.putSettle, high.strike, p.spot);
-            const pShort = adjustPut(low.putSettle, low.strike, p.spot);
-            const theo = pLong - pShort;
-            if (theo <= 12) continue;
-            const maxRisk = theo + p.slippage;
-            const maxProfit = width - maxRisk;
-            if (maxProfit <= 0) continue;
-            const breakeven = high.strike - maxRisk;
-            const pop = 100 - probAbove(p.spot, breakeven);
-            spreads.push({
-              id: `DP-${high.strike}-${low.strike}`, label: `${high.strike} / ${low.strike}`,
-              longStrike: high.strike, shortStrike: low.strike, optType: 'Put', width,
-              theo, netVal: maxRisk, maxRisk, maxProfit, rr: maxProfit / maxRisk,
-              breakeven, reqWinRate: (maxRisk / width) * 100, pop
-            });
-          } else if (currentStrategy === 'CREDIT_PUT') {
-            if (high.strike > p.spot || low.strike < p.spot - 1800) continue;
-            const pShort = adjustPut(high.putSettle, high.strike, p.spot);
-            const pLong = adjustPut(low.putSettle, low.strike, p.spot);
-            const theo = pShort - pLong;
-            const netCredit = theo - p.slippage;
-            if (netCredit < 15) continue;
-            const maxRisk = width - netCredit;
-            if (maxRisk <= 0) continue;
-            const breakeven = high.strike - netCredit;
-            const pop = probAbove(p.spot, breakeven);
-            if (pop < 55) continue;
-            spreads.push({
-              id: `CP-${high.strike}-${low.strike}`, label: `${high.strike} / ${low.strike}`,
-              shortStrike: high.strike, longStrike: low.strike, optType: 'Put', width,
-              theo, netVal: netCredit, maxRisk, maxProfit: netCredit, roi: (netCredit / maxRisk) * 100,
-              breakeven, pop
-            });
-          } else if (currentStrategy === 'CREDIT_CALL') {
-            if (low.strike < p.spot || high.strike > p.spot + 1800) continue;
-            const pShort = adjustCall(low.callSettle, low.strike, p.spot);
-            const pLong = adjustCall(high.callSettle, high.strike, p.spot);
-            const theo = pShort - pLong;
-            const netCredit = theo - p.slippage;
-            if (netCredit < 15) continue;
-            const maxRisk = width - netCredit;
-            if (maxRisk <= 0) continue;
-            const breakeven = low.strike + netCredit;
-            const pop = 100 - probAbove(p.spot, breakeven);
-            if (pop < 55) continue;
-            spreads.push({
-              id: `CC-${low.strike}-${high.strike}`, label: `${low.strike} / ${high.strike}`,
-              shortStrike: low.strike, longStrike: high.strike, optType: 'Call', width,
-              theo, netVal: netCredit, maxRisk, maxProfit: netCredit, roi: (netCredit / maxRisk) * 100,
-              breakeven, pop
-            });
-          }
-        }
-      }
-
-      if (meta.isCredit) {
-        // 賣方按「勝率 × 回報率」綜合評分排序，找出高勝率又好收租的組合
-        spreads.sort((a, b) => (b.roi * b.pop) - (a.roi * a.pop));
-      } else {
-        spreads.sort((a, b) => b.rr - a.rr);
-      }
-
+      const spreads = scanStrategy(currentStrategy, p);
       const topSpreads = spreads.slice(0, 8);
       const tbody = document.getElementById('scannerTableBody');
       tbody.innerHTML = '';
 
-      if (topSpreads.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">當前條件下無合適價差，請調大「價差闊度上限」或微調現價</td></tr>';
-        return;
-      }
+      if (topSpreads.length > 0) {
+        if (forceSpreadId) {
+          selectedSpread = topSpreads.find(s => s.id === forceSpreadId) || topSpreads[0];
+        } else if (!selectedSpread || !topSpreads.find(s => s.id === selectedSpread.id)) {
+          selectedSpread = topSpreads[0];
+        }
 
-      if (!selectedSpread || !topSpreads.find(s => s.id === selectedSpread.id)) {
-        selectedSpread = topSpreads[0];
-      }
+        topSpreads.forEach(s => {
+          const isSelected = selectedSpread && s.id === selectedSpread.id;
+          const tr = document.createElement('tr');
+          tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-emerald-500/15' : 'hover:bg-slate-800/50'}`;
+          tr.onclick = () => { selectedSpread = s; runScanner(); };
 
-      topSpreads.forEach(s => {
-        const isSelected = selectedSpread && s.id === selectedSpread.id;
-        const tr = document.createElement('tr');
-        tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-emerald-500/15' : 'hover:bg-slate-800/50'}`;
-        tr.onclick = () => { selectedSpread = s; runScanner(); };
-
-        if (meta.isCredit) {
-          tr.innerHTML = `
-            <td class="py-2.5 px-2 font-semibold text-white">S ${s.shortStrike} / L ${s.longStrike}</td>
+          tr.innerHTML = meta.isCredit ? `
+            <td class="py-2.5 px-2 font-semibold text-white">${s.label}</td>
             <td class="py-2.5 px-2 text-slate-300">${s.theo} 點</td>
             <td class="py-2.5 px-2 text-emerald-400 font-bold">+${s.netVal} 點</td>
             <td class="py-2.5 px-2 text-rose-400">${s.maxRisk} 點</td>
             <td class="py-2.5 px-2"><span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">${s.roi.toFixed(1)}%</span></td>
             <td class="py-2.5 px-2 text-slate-300">${s.breakeven}</td>
             <td class="py-2.5 px-2 text-emerald-300 font-bold">${s.pop.toFixed(1)}%</td>
-          `;
-        } else {
-          tr.innerHTML = `
-            <td class="py-2.5 px-2 font-semibold text-white">L ${s.longStrike} / S ${s.shortStrike}</td>
+          ` : `
+            <td class="py-2.5 px-2 font-semibold text-white">${s.label}</td>
             <td class="py-2.5 px-2 text-slate-300">${s.theo} 點</td>
             <td class="py-2.5 px-2 text-amber-300 font-bold">${s.netVal} 點</td>
             <td class="py-2.5 px-2 text-emerald-400">${s.maxProfit} 點</td>
@@ -465,231 +495,56 @@
             <td class="py-2.5 px-2 text-slate-300">${s.reqWinRate.toFixed(1)}%</td>
             <td class="py-2.5 px-2 text-sky-300">${s.pop.toFixed(1)}%</td>
           `;
-        }
-        tbody.appendChild(tr);
-      });
+          tbody.appendChild(tr);
+        });
 
-      renderPayoffChart(selectedSpread, p);
-      renderExecutionTicket(selectedSpread, p);
-      renderOIChart(p.spot);
-    }
-
-    function renderPayoffChart(s, p) {
-      const meta = STRAT_META[currentStrategy];
-      document.getElementById('selectedSpreadTitle').textContent = meta.isCredit
-        ? `已選：Short ${s.shortStrike} ${s.optType} / Long ${s.longStrike} ${s.optType}`
-        : `已選：Long ${s.longStrike} ${s.optType} / Short ${s.shortStrike} ${s.optType}`;
-
-      const tpPoints = meta.isCredit ? Math.round(s.netVal * 0.5) : Math.min(s.width, Math.round(s.netVal * 3));
-      document.getElementById('selectedSpreadMetrics').innerHTML = meta.isCredit ? `
-        <div><span class="text-slate-400">單組淨收金：</span><strong class="text-emerald-400">+HK$${(s.maxProfit * p.multiplier).toLocaleString()}</strong></div>
-        <div><span class="text-slate-400">單組最大風險：</span><strong class="text-rose-400">HK$${(s.maxRisk * p.multiplier).toLocaleString()}</strong></div>
-        <div><span class="text-slate-400">盈虧平衡點：</span><strong class="text-white">${s.breakeven}</strong></div>
-        <div><span class="text-slate-400">50%止盈買回：</span><strong class="text-sky-300">${tpPoints} 點</strong></div>
-      ` : `
-        <div><span class="text-slate-400">單組真實成本：</span><strong class="text-amber-300">HK$${(s.maxRisk * p.multiplier).toLocaleString()}</strong></div>
-        <div><span class="text-slate-400">到期最大盈利：</span><strong class="text-emerald-400">HK$${(s.maxProfit * p.multiplier).toLocaleString()}</strong></div>
-        <div><span class="text-slate-400">盈虧平衡點：</span><strong class="text-white">${s.breakeven}</strong></div>
-        <div><span class="text-slate-400">3倍止盈掛單：</span><strong class="text-emerald-300">${tpPoints} 點</strong></div>
-      `;
-
-      const minK = Math.min(s.longStrike, s.shortStrike);
-      const maxK = Math.max(s.longStrike, s.shortStrike);
-      const labels = [];
-      const data = [];
-      for (let price = minK - 400; price <= maxK + 400; price += 100) {
-        labels.push(price);
-        let val = 0;
-        if (currentStrategy === 'DEBIT_CALL')  val = Math.max(0, price - s.longStrike) - Math.max(0, price - s.shortStrike) - s.netVal;
-        if (currentStrategy === 'DEBIT_PUT')   val = Math.max(0, s.longStrike - price) - Math.max(0, s.shortStrike - price) - s.netVal;
-        if (currentStrategy === 'CREDIT_PUT')  val = s.netVal - (Math.max(0, s.shortStrike - price) - Math.max(0, s.longStrike - price));
-        if (currentStrategy === 'CREDIT_CALL') val = s.netVal - (Math.max(0, price - s.shortStrike) - Math.max(0, price - s.longStrike));
-        data.push(val * p.multiplier);
-      }
-
-      if (payoffChartInstance) payoffChartInstance.destroy();
-      const ctx = document.getElementById('payoffChart').getContext('2d');
-      payoffChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [{
-            label: '到期淨盈虧 (HK$)',
-            data,
-            borderColor: meta.color,
-            backgroundColor: meta.color + '1a',
-            fill: true,
-            tension: 0.1,
-            pointRadius: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: '#1e293b' } },
-            y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: '#1e293b' } }
-          }
-        }
-      });
-    }
-
-    function renderOIChart(spot) {
-      const nearChain = optionChain.filter(c => Math.abs(c.strike - spot) <= 2500);
-      const list = nearChain.length >= 4 ? nearChain : optionChain;
-      let maxCall = list[0], maxPut = list[0];
-      list.forEach(c => {
-        if (c.callOI > maxCall.callOI) maxCall = c;
-        if (c.putOI > maxPut.putOI) maxPut = c;
-      });
-      document.getElementById('callWallVal').textContent = `${maxCall.strike.toLocaleString()} (${maxCall.callOI}張)`;
-      document.getElementById('putWallVal').textContent = `${maxPut.strike.toLocaleString()} (${maxPut.putOI}張)`;
-
-      if (oiChartInstance) oiChartInstance.destroy();
-      const ctx = document.getElementById('oiChart').getContext('2d');
-      oiChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: list.map(c => c.strike),
-          datasets: [
-            { label: 'Call OI (上方阻力)', data: list.map(c => c.callOI), backgroundColor: '#f43f5e' },
-            { label: 'Put OI (下方支撐)', data: list.map(c => c.putOI), backgroundColor: '#10b981' }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
-          }
-        }
-      });
-    }
-
-    function renderExecutionTicket(s, p) {
-      const meta = STRAT_META[currentStrategy];
-      const maxRiskHKD = p.capital * (p.riskPct / 100);
-      const riskPerSpread = s.maxRisk * p.multiplier;
-      const qty = Math.max(1, Math.floor(maxRiskHKD / riskPerSpread));
-      const totalRisk = qty * riskPerSpread;
-
-      if (meta.isCredit) {
-        const totalCredit = qty * s.maxProfit * p.multiplier;
-        const tpPrice = Math.round(s.netVal * 0.5);
-        const halfProfit = Math.round(totalCredit * 0.5);
-        document.getElementById('executionContent').innerHTML = `
-          <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-lg border border-slate-800 font-mono">
-            <div><div class="text-xs text-slate-400">建議建倉張數</div><div class="text-2xl font-bold text-white">${qty} 組 (${p.type})</div></div>
-            <div><div class="text-xs text-slate-400">最大風險 / 鎖定保證金</div><div class="text-2xl font-bold text-rose-400">HK$${totalRisk.toLocaleString()}</div></div>
-            <div><div class="text-xs text-slate-400">組合單限價賣出收租</div><div class="text-lg font-bold text-emerald-400">≥ ${s.netVal} 點 (+HK$${totalCredit.toLocaleString()})</div></div>
-            <div><div class="text-xs text-slate-400">50% 鎖利買回平倉 (GTC)</div><div class="text-lg font-bold text-sky-300">${tpPrice} 點 (+HK$${halfProfit.toLocaleString()})</div></div>
-          </div>
-          <ul class="space-y-2 text-xs text-slate-300 list-disc pl-5">
-            <li><strong>落盤指令</strong>：賣出 ${qty} 張 ${s.shortStrike} ${s.optType}，同時買入 ${qty} 張 ${s.longStrike} ${s.optType}（務必用 <strong>Combo 組合單</strong>）。</li>
-            <li><strong>賣方風控紀律</strong>：單筆最大虧損已封頂於本金的 <strong>${((totalRisk / p.capital) * 100).toFixed(2)}%</strong>；當獲利達 50%（組合價跌至 ${tpPrice} 點）建議直接平倉落袋，避免尾盤 Gamma 風險。</li>
-            <li><strong>止損觸發位</strong>：若現價收市跌穿/升穿 Short 腿行權價 <strong>${s.shortStrike}</strong>，考慮提早平倉或移倉。</li>
-          </ul>
-        `;
+        renderPayoffChart(selectedSpread, p);
+        renderExecutionTicket(selectedSpread, p);
       } else {
-        const tpPoints = Math.min(s.width, Math.round(s.netVal * 3));
-        const targetProfit = qty * (tpPoints - s.netVal) * p.multiplier;
-        document.getElementById('executionContent').innerHTML = `
-          <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-lg border border-slate-800 font-mono">
-            <div><div class="text-xs text-slate-400">建議建倉張數</div><div class="text-2xl font-bold text-white">${qty} 組 (${p.type})</div></div>
-            <div><div class="text-xs text-slate-400">總投入本金 / 最大虧損</div><div class="text-2xl font-bold text-rose-400">HK$${totalRisk.toLocaleString()}</div></div>
-            <div><div class="text-xs text-slate-400">組合單限價買入 (Limit)</div><div class="text-lg font-bold text-amber-300">≤ ${s.netVal} 点</div></div>
-            <div><div class="text-xs text-slate-400">3 倍目標止盈平倉 (GTC)</div><div class="text-lg font-bold text-emerald-400">${tpPoints} 點 (+HK$${targetProfit.toLocaleString()})</div></div>
+        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">當前條件下無合適價差，請調大「價差闊度上限」或微調現價</td></tr>';
+      }
+
+      renderOIChart(p.spot);
+      renderCompareView(p);
+    }
+
+    // 4 大策略終極對比引擎
+    function renderCompareView(p) {
+      const keys = ['DEBIT_CALL', 'DEBIT_PUT', 'CREDIT_PUT', 'CREDIT_CALL'];
+      const champions = [];
+
+      keys.forEach(k => {
+        const list = scanStrategy(k, p);
+        if (list.length > 0) champions.push(list[0]);
+      });
+
+      const cardsEl = document.getElementById('compareWinnerCards');
+      const tbodyEl = document.getElementById('compareTableBody');
+
+      if (champions.length === 0) {
+        cardsEl.innerHTML = '<div class="col-span-3 text-center text-slate-400 py-6">當前參數下沒有可對比的策略組合，請調大價差闊度上限。</div>';
+        tbodyEl.innerHTML = '';
+        return;
+      }
+
+      // 選出 3 大冠軍
+      const lowestRisk   = champions.reduce((a, b) => a.maxRisk < b.maxRisk ? a : b);
+      const highestProfit = champions.reduce((a, b) => a.maxProfit > b.maxProfit ? a : b);
+      const bestValue    = champions.reduce((a, b) => a.valueScore > b.valueScore ? a : b);
+
+      cardsEl.innerHTML = `
+        <div class="bg-slate-900 rounded-xl border border-sky-500/40 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-300">🛡️ 風險最低 (Lowest Risk)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">${STRAT_META[lowestRisk.stratKey].shortName}</span> </div> <div class="text-2xl font-bold text-white font-mono mt-2">HK$${(lowestRisk.maxRisk * p.multiplier).toLocaleString()} <span class="text-xs font-normal text-slate-400">(${lowestRisk.maxRisk}點)</span></div>
+            <div class="text-xs text-slate-300 font-mono mt-1">組合：${lowestRisk.label} (${lowestRisk.optType})</div> </div> <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400"> <span>最大盈利：HK$${(lowestRisk.maxProfit * p.multiplier).toLocaleString()} ｜ 勝率 ${lowestRisk.pop.toFixed(1)}%</span>
           </div>
-          <ul class="space-y-2 text-xs text-slate-300 list-disc pl-5">
-            <li><strong>落盤指令</strong>：買入 ${qty} 張 ${s.longStrike} ${s.optType}，同時賣出 ${qty} 張 ${s.shortStrike} ${s.optType}（務必用 <strong>Combo 組合單</strong>）。</li>
-            <li><strong>買方風控紀律</strong>：單筆最大風險已鎖死在本金的 <strong>${((totalRisk / p.capital) * 100).toFixed(2)}%</strong>，無需設過緊盤中止損。</li>
-            <li><strong>時間止損</strong>：若到期前 7 個交易日仍未到達盈虧平衡點 <strong>${s.breakeven}</strong>，果斷平倉收回殘值。</li>
-          </ul>
-        `;
-      }
-    }
+        </div>
 
-    function switchTab(tab) {
-      ['scanner', 'oi', 'execution', 'import'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tab ? 'py-3 tab-active whitespace-nowrap' : 'py-3 text-slate-400 hover:text-white whitespace-nowrap';
-      });
-    }
-
-    function autoCenterSpot(chain) {
-      // 透過 Call/Put 結算價最接近的行權價，自動推算當日 ATM 現價
-      let best = chain[0], minDiff = Infinity;
-      chain.forEach(c => {
-        if (c.callSettle > 0 && c.putSettle > 0) {
-          const d = Math.abs(c.callSettle - c.putSettle);
-          if (d < minDiff) { minDiff = d; best = c; }
-        }
-      });
-      if (best && minDiff < Infinity) {
-        baseSpot = best.strike;
-        const slider = document.getElementById('spotSlider');
-        slider.min = baseSpot - 1200;
-        slider.max = baseSpot + 1200;
-        slider.value = baseSpot;
-      }
-    }
-
-    function importCSV() {
-      const raw = document.getElementById('csvInput').value.trim();
-      if (!raw) return;
-      const parsed = raw.split('\n').map(line => {
-        const [strike, callSettle, callOI, putSettle, putOI] = line.split(',').map(Number);
-        return { strike, callSettle: callSettle || 0, callOI: callOI || 100, putSettle: putSettle || 0, putOI: putOI || 100 };
-      }).filter(r => !isNaN(r.strike));
-
-      if (parsed.length >= 2) {
-        optionChain = parsed.sort((a, b) => a.strike - b.strike);
-        autoCenterSpot(optionChain);
-        document.getElementById('dataBadge').textContent = '已加載手動導入數據';
-        document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        switchTab('scanner');
-        runScanner();
-      }
-    }
-
-    function resetMockData() {
-      optionChain = JSON.parse(JSON.stringify(DEFAULT_CHAIN));
-      autoCenterSpot(optionChain);
-      document.getElementById('dataBadge').textContent = '模擬預覽模式 (2027-01 合約)';
-      document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30';
-      switchTab('scanner');
-      runScanner();
-    }
-
-    ['contractType', 'spotSlider', 'maxWidth', 'slippage', 'capital', 'riskPct'].forEach(id => {
-      document.getElementById(id).addEventListener('input', runScanner);
-    });
-    document.getElementById('capital').value = safeStorage.get('opt_capital', 200000);
-    document.getElementById('riskPct').value = safeStorage.get('opt_riskPct', 2);
-
-    async function initApp() {
-      try {
-        const res = await fetch('./data/latest.json?t=' + Date.now());
-        if (res.ok) {
-          const json = await res.json();
-          if (json.chain && json.chain.length >= 2) {
-            optionChain = json.chain;
-            autoCenterSpot(optionChain);
-            document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${json.contractMonth})`;
-            document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-            document.getElementById('headerDate').textContent = json.tradeDate;
-          }
-        }
-      } catch (e) {
-        console.log('未偵測到 latest.json，暫時使用模擬預覽數據');
-      }
-      runScanner();
-    }
-    initApp();
-  </script>
-</body>
-</html>
+        <div class="bg-slate-900 rounded-xl border border-emerald-500/40 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">🚀 收穫最高 (Highest Reward)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${STRAT_META[highestProfit.stratKey].shortName}</span> </div> <div class="text-2xl font-bold text-emerald-400 font-mono mt-2">+HK$${(highestProfit.maxProfit * p.multiplier).toLocaleString()} <span class="text-xs font-normal text-slate-400">(${highestProfit.maxProfit}點)</span></div>
+            <div class="text-xs text-slate-300 font-mono mt-1">組合：${highestProfit.label} (${highestProfit.optType})</div> </div> <div class="mt-3 pt-2.5 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400"> <span>最大風險：HK$${(highestProfit.maxRisk * p.multiplier).toLocaleString()} ｜ 盈虧比 1:${highestProfit.rr.toFixed
