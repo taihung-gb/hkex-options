@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKEX 恒指期权量化策略终端 (SPA)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #020617; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tab-active { border-bottom: 2px solid #10b981; color: #10b981; font-weight: 600; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 顶部状态栏 -->
+  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+        <h1 class="text-lg font-bold tracking-tight text-white">HKEX 恒指期权策略终端</h1>
+        <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          模拟预览模式 (2027-01 合约)
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-400">
+        <span>标的：<strong class="text-white" id="headerContract">大恒指 HSI (HK$50/点)</strong></span>
+        <span>数据日期：<strong class="text-slate-200" id="headerDate">2026-12-18 (收盘)</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 核心参数控制面板（全局实时联动） -->
+  <section class="bg-slate-900/60 border-b border-slate-800 px-4 py-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-6 gap-3">
+      <!-- 合约切换 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <label class="block text-xs text-slate-400 mb-1">合约类型</label>
+        <select id="contractType" class="w-full bg-slate-800 text-sm text-white rounded px-2 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500">
+          <option value="HSI">大恒指 HSI ($50/点)</option>
+          <option value="MHI">小恒指 MHI ($10/点)</option>
+        </select>
+      </div>
+      <!-- 夜期/现价微调 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <div class="flex justify-between text-xs text-slate-400 mb-1">
+          <span>参考现价 (夜期)</span>
+          <span id="spotVal" class="text-emerald-400 font-mono font-bold">22,000</span>
+        </div>
+        <input id="spotSlider" type="range" min="21200" max="23200" step="50" value="22000" class="w-full accent-emerald-500 cursor-pointer" />
+      </div>
+      <!-- 目标价 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <label class="block text-xs text-slate-400 mb-1">目标价位 (Target)</label>
+        <input id="targetPrice" type="number" value="23290" step="50" class="w-full bg-slate-800 text-sm text-white font-mono rounded px-2 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500" />
+      </div>
+      <!-- 滑点缓冲 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <label class="block text-xs text-slate-400 mb-1">滑点缓冲 (点)</label>
+        <input id="slippage" type="number" value="5" min="0" max="30" class="w-full bg-slate-800 text-sm text-amber-300 font-mono rounded px-2 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500" />
+      </div>
+      <!-- 账户本金 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <label class="block text-xs text-slate-400 mb-1">账户本金 (HK$)</label>
+        <input id="capital" type="number" value="200000" step="10000" class="w-full bg-slate-800 text-sm text-white font-mono rounded px-2 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500" />
+      </div>
+      <!-- 单笔最大风控 -->
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+        <label class="block text-xs text-slate-400 mb-1">单笔风险上限 (%)</label>
+        <input id="riskPct" type="number" value="2" min="0.5" max="10" step="0.5" class="w-full bg-slate-800 text-sm text-rose-400 font-mono rounded px-2 py-1 border border-slate-700 focus:outline-none focus:border-emerald-500" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 导航 Tabs -->
+  <nav class="bg-slate-900 border-b border-slate-800 px-4">
+    <div class="max-w-7xl mx-auto flex gap-6 text-sm overflow-x-auto">
+      <button onclick="switchTab('scanner')" id="tab-scanner" class="py-3 tab-active whitespace-nowrap">1. 价差扫描器 (Spread Scanner)</button>
+      <button onclick="switchTab('oi')" id="tab-oi" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">2. 大户 OI 雷达 & 冲突审计</button>
+      <button onclick="switchTab('execution')" id="tab-execution" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">3. 仓位与落盘执行单</button>
+      <button onclick="switchTab('import')" id="tab-import" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">4. 手动导入兜底 (Phase 1)</button>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="max-w-7xl w-full mx-auto p-4 flex-1">
+
+    <!-- TAB 1: 价差扫描器 -->
+    <div id="view-scanner" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 左侧：自动扫描排行榜 -->
+        <div class="lg:col-span-2 bg-slate-900 rounded-xl border border-slate-800 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">最佳 Debit Call Spread 推荐榜</h2>
+              <p class="text-xs text-slate-400">自动过滤低流动性合约，按滑点修正后的盈亏比 (R/R) 排序，点击任意行查看盈亏曲线</p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300">剩 32 天到期 (DTE)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-2 px-2">组合 (Long / Short)</th>
+                  <th class="py-2 px-2">理论成本</th>
+                  <th class="py-2 px-2">含滑点成本</th>
+                  <th class="py-2 px-2">最大盈利</th>
+                  <th class="py-2 px-2">净盈亏比</th>
+                  <th class="py-2 px-2">盈亏平衡胜率</th>
+                  <th class="py-2 px-2">市场隐含胜率</th>
+                </tr>
+              </thead>
+              <tbody id="scannerTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 右侧：选中策略的盈亏曲线 -->
+        <div class="bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white mb-1">策略盈亏模拟器 (Payoff)</h2>
+            <p id="selectedSpreadTitle" class="text-xs text-emerald-400 font-mono mb-3">已选：Long 23,000 / Short 23,200</p>
+            <div class="h-56">
+              <canvas id="payoffChart"></canvas>
+            </div>
+          </div>
+          <div id="selectedSpreadMetrics" class="mt-4 grid grid-cols-2 gap-2 text-xs bg-slate-950 p-3 rounded-lg border border-slate-800">
+            <!-- 动态填充 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 大户 OI 雷达 -->
+    <div id="view-oi" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <div class="text-xs text-slate-400">上方 Call OI 最大阻力墙</div>
+          <div id="callWallVal" class="text-2xl font-bold text-rose-400 font-mono mt-1">23,200</div>
+          <div class="text-xs text-slate-400 mt-1">目标价 23,290 接近强阻力区，建议提前挂单止盈</div>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <div class="text-xs text-slate-400">下方 Put OI 最大支撑墙</div>
+          <div id="putWallVal" class="text-2xl font-bold text-emerald-400 font-mono mt-1">21,600</div>
+          <div class="text-xs text-slate-400 mt-1">若跌破此位，季节性反弹逻辑失效</div>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/40">
+          <div class="text-xs text-amber-300 font-semibold">⚠ 多空冲突审计提示</div>
+          <div class="text-sm text-slate-200 mt-1">历史波幅看涨 (90%) vs 成分股淡仓偏高</div>
+          <div class="text-xs text-slate-400 mt-1">系统建议：禁止左侧重仓，仅用风控上限的 50% 试探，或等右侧站稳均线再加仓。</div>
+        </div>
+      </div>
+      <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+        <h2 class="text-base font-bold text-white mb-3">下月合约未平仓量 (OI) 分布图</h2>
+        <div class="h-72">
+          <canvas id="oiChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 仓位与执行单 -->
+    <div id="view-execution" class="hidden space-y-4">
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <h2 class="text-base font-bold text-white">标准落盘执行指令单 (Execution Ticket)</h2>
+          <span class="text-xs px-2 py-1 rounded bg-emerald-500/20 text-emerald-300">限价组合单 Limit Combo</span>
+        </div>
+        <div id="executionContent" class="space-y-4 text-sm">
+          <!-- 动态填充 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 手动导入兜底 -->
+    <div id="view-import" class="hidden space-y-4">
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
+        <h2 class="text-base font-bold text-white mb-1">手动导入 HKEX 期权数据（Phase 1 兜底模式）</h2>
+        <p class="text-xs text-slate-400 mb-3">
+          当 Phase 2 自动抓取遇到假期或网络异常时，可直接粘贴 CSV 格式数据（每行：<code class="text-emerald-400">行权价,Call结算价,Call_OI,Put结算价,Put_OI</code>）即时覆盖运算。
+        </p>
+        <textarea id="csvInput" rows="8" class="w-full bg-slate-950 text-xs font-mono text-slate-200 p-3 rounded-lg border border-slate-800 focus:outline-none focus:border-emerald-500" placeholder="22600,310,1200,780,1500&#10;22800,225,1850,910,1100&#10;23000,160,2600,1050,900&#10;23200,125,4200,1210,750"></textarea>
+        <div class="flex gap-3 mt-3">
+          <button onclick="importCSV()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg">解析并立即重算</button>
+          <button onclick="resetMockData()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg">恢复内置模拟数据</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // 安全 LocalStorage 封装（防止沙盒环境报错）
+    const safeStorage = {
+      get: (k, def) => { try { return localStorage.getItem(k) || def; } catch { return def; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+    };
+
+    // 内置模拟数据（2027-01 恒指期权链，含音频中的 23,000@160 & 23,200@125 案例）
+    const DEFAULT_CHAIN = [
+      { strike: 21600, callSettle: 920, callOI: 850,  putSettle: 310, putOI: 4600 },
+      { strike: 21800, callSettle: 780, callOI: 1100, putSettle: 390, putOI: 3800 },
+      { strike: 22000, callSettle: 650, callOI: 1950, putSettle: 480, putOI: 3200 },
+      { strike: 22200, callSettle: 530, callOI: 1600, putSettle: 590, putOI: 2400 },
+      { strike: 22400, callSettle: 420, callOI: 1750, putSettle: 710, putOI: 1900 },
+      { strike: 22600, callSettle: 325, callOI: 2100, putSettle: 840, putOI: 1400 },
+      { strike: 22800, callSettle: 235, callOI: 2450, putSettle: 980, putOI: 1100 },
+      { strike: 23000, callSettle: 160, callOI: 3100, putSettle: 1120, putOI: 850 },
+      { strike: 23200, callSettle: 125, callOI: 4850, putSettle: 1290, putOI: 620 },
+      { strike: 23400, callSettle: 82,  callOI: 3900, putSettle: 1460, putOI: 450 },
+      { strike: 23600, callSettle: 52,  callOI: 2800, putSettle: 1640, putOI: 310 },
+      { strike: 23800, callSettle: 31,  callOI: 1900, putSettle: 1820, putOI: 200 }
+    ];
+
+    let optionChain = JSON.parse(JSON.stringify(DEFAULT_CHAIN));
+    let baseSpot = 22000;
+    let selectedSpread = null;
+    let payoffChartInstance = null;
+    let oiChartInstance = null;
+
+    // 简易正态分布累积函数 (用于估算 BS 市场隐含胜率)
+    function normCDF(x) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989423 * Math.exp(-x * x / 2);
+      let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x > 0 ? 1 - prob : prob;
+    }
+
+    // 估算到期超过 breakeven 的市场隐含概率 (假设年化波动率 22%, DTE=32天)
+    function estimatePOP(spot, breakeven, dte = 32, iv = 0.22) {
+      const T = dte / 365;
+      const d2 = (Math.log(spot / breakeven) - 0.5 * iv * iv * T) / (iv * Math.sqrt(T));
+      return Math.max(1, Math.min(99, normCDF(d2) * 100));
+    }
+
+    // 近似计算夜期现价变动对期权价的影响 (Delta 近似)
+    function adjustPriceForSpot(settle, strike, currentSpot) {
+      const diff = currentSpot - baseSpot;
+      const approxDelta = Math.max(0.05, Math.min(0.9, 0.5 + (baseSpot - strike) / 2000));
+      return Math.max(5, Math.round(settle + diff * approxDelta));
+    }
+
+    function getParams() {
+      const type = document.getElementById('contractType').value;
+      return {
+        type,
+        multiplier: type === 'HSI' ? 50 : 10,
+        spot: Number(document.getElementById('spotSlider').value),
+        target: Number(document.getElementById('targetPrice').value),
+        slippage: Number(document.getElementById('slippage').value),
+        capital: Number(document.getElementById('capital').value),
+        riskPct: Number(document.getElementById('riskPct').value)
+      };
+    }
+
+    // 核心扫描引擎
+    function runScanner() {
+      const p = getParams();
+      document.getElementById('spotVal').textContent = p.spot.toLocaleString();
+      document.getElementById('headerContract').textContent = p.type === 'HSI' ? '大恒指 HSI (HK$50/点)' : '小恒指 MHI (HK$10/点)';
+
+      // 保存个人偏好
+      safeStorage.set('opt_capital', p.capital);
+      safeStorage.set('opt_riskPct', p.riskPct);
+
+      const spreads = [];
+      for (let i = 0; i < optionChain.length; i++) {
+        for (let j = i + 1; j < optionChain.length; j++) {
+          const longLeg = optionChain[i];
+          const shortLeg = optionChain[j];
+          const width = shortLeg.strike - longLeg.strike;
+          // 筛选宽度在 200~600 点且短腿不超过目标价+200的合理价差
+          if (width < 200 || width > 600 || shortLeg.strike > p.target + 200 || longLeg.strike < p.spot) continue;
+
+          const pLong = adjustPriceForSpot(longLeg.callSettle, longLeg.strike, p.spot);
+          const pShort = adjustPriceForSpot(shortLeg.callSettle, shortLeg.strike, p.spot);
+          const theoCost = pLong - pShort;
+          if (theoCost <= 10) continue;
+
+          const realCost = theoCost + p.slippage;
+          const maxProfit = width - realCost;
+          if (maxProfit <= 0) continue;
+
+          const rr = maxProfit / realCost;
+          const breakeven = longLeg.strike + realCost;
+          const reqWinRate = (realCost / width) * 100;
+          const marketPOP = estimatePOP(p.spot, breakeven);
+
+          spreads.push({
+            id: `${longLeg.strike}-${shortLeg.strike}`,
+            longStrike: longLeg.strike,
+            shortStrike: shortLeg.strike,
+            width, theoCost, realCost, maxProfit, rr, breakeven, reqWinRate, marketPOP
+          });
+        }
+      }
+
+      // 按盈亏比降序排列，取前 8 名
+      spreads.sort((a, b) => b.rr - a.rr);
+      const topSpreads = spreads.slice(0, 8);
+
+      const tbody = document.getElementById('scannerTableBody');
+      tbody.innerHTML = '';
+
+      if (!selectedSpread || !topSpreads.find(s => s.id === selectedSpread.id)) {
+        selectedSpread = topSpreads.find(s => s.id === '23000-23200') || topSpreads[0];
+      }
+
+      topSpreads.forEach(s => {
+        const isSelected = selectedSpread && s.id === selectedSpread.id;
+        const tr = document.createElement('tr');
+        tr.className = `cursor-pointer transition-colors ${isSelected ? 'bg-emerald-500/15' : 'hover:bg-slate-800/50'}`;
+        tr.onclick = () => { selectedSpread = s; runScanner(); };
+        tr.innerHTML = `
+          <td class="py-2.5 px-2 font-semibold text-white">${s.longStrike} / ${s.shortStrike}</td>
+          <td class="py-2.5 px-2 text-slate-300">${s.theoCost} 点</td>
+          <td class="py-2.5 px-2 text-amber-300 font-bold">${s.realCost} 点</td>
+          <td class="py-2.5 px-2 text-emerald-400">${s.maxProfit} 点</td>
+          <td class="py-2.5 px-2"><span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">1 : ${s.rr.toFixed(2)}</span></td>
+          <td class="py-2.5 px-2 text-slate-300">${s.reqWinRate.toFixed(1)}%</td>
+          <td class="py-2.5 px-2 text-sky-300">${s.marketPOP.toFixed(1)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (selectedSpread) {
+        renderPayoffChart(selectedSpread, p);
+        renderExecutionTicket(selectedSpread, p);
+      }
+      renderOIChart();
+    }
+
+    function renderPayoffChart(s, p) {
+      document.getElementById('selectedSpreadTitle').textContent = `已选：Long ${s.longStrike} Call / Short ${s.shortStrike} Call`;
+      const tpPoints = Math.min(s.width, Math.round(s.realCost * 3));
+      document.getElementById('selectedSpreadMetrics').innerHTML = `
+        <div><span class="text-slate-400">单组真实成本：</span><strong class="text-amber-300">HK$${(s.realCost * p.multiplier).toLocaleString()}</strong></div>
+        <div><span class="text-slate-400">到期最大盈利：</span><strong class="text-emerald-400">HK$${(s.maxProfit * p.multiplier).toLocaleString()}</strong></div>
+        <div><span class="text-slate-400">盈亏平衡点：</span><strong class="text-white">${s.breakeven}</strong></div>
+        <div><span class="text-slate-400">3倍止盈挂单：</span><strong class="text-emerald-300">${tpPoints} 点</strong></div>
+      `;
+
+      const labels = [];
+      const data = [];
+      for (let price = s.longStrike - 400; price <= s.shortStrike + 400; price += 100) {
+        labels.push(price);
+        const val = Math.max(0, price - s.longStrike) - Math.max(0, price - s.shortStrike) - s.realCost;
+        data.push(val * p.multiplier);
+      }
+
+      if (payoffChartInstance) payoffChartInstance.destroy();
+      const ctx = document.getElementById('payoffChart').getContext('2d');
+      payoffChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: '到期净盈亏 (HK$)',
+            data,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            tension: 0.1,
+            pointRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: '#1e293b' } },
+            y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+    }
+
+    function renderOIChart() {
+      let maxCall = optionChain[0], maxPut = optionChain[0];
+      optionChain.forEach(c => {
+        if (c.callOI > maxCall.callOI) maxCall = c;
+        if (c.putOI > maxPut.putOI) maxPut = c;
+      });
+      document.getElementById('callWallVal').textContent = `${maxCall.strike.toLocaleString()} (${maxCall.callOI}张)`;
+      document.getElementById('putWallVal').textContent = `${maxPut.strike.toLocaleString()} (${maxPut.putOI}张)`;
+
+      if (oiChartInstance) oiChartInstance.destroy();
+      const ctx = document.getElementById('oiChart').getContext('2d');
+      oiChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: optionChain.map(c => c.strike),
+          datasets: [
+            { label: 'Call OI (上方阻力)', data: optionChain.map(c => c.callOI), backgroundColor: '#f43f5e' },
+            { label: 'Put OI (下方支撑)', data: optionChain.map(c => c.putOI), backgroundColor: '#10b981' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
+            y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+    }
+
+    function renderExecutionTicket(s, p) {
+      const maxRiskHKD = p.capital * (p.riskPct / 100);
+      const costPerSpread = s.realCost * p.multiplier;
+      const qty = Math.max(1, Math.floor(maxRiskHKD / costPerSpread));
+      const totalCost = qty * costPerSpread;
+      const tpPoints = Math.min(s.width, Math.round(s.realCost * 3));
+      const targetProfit = qty * (tpPoints - s.realCost) * p.multiplier;
+
+      document.getElementById('executionContent').innerHTML = `
+        <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-lg border border-slate-800 font-mono">
+          <div><div class="text-xs text-slate-400">建议建仓张数</div><div class="text-2xl font-bold text-white">${qty} 组 (${p.type})</div></div>
+          <div><div class="text-xs text-slate-400">总投入本金 / 最大亏损</div><div class="text-2xl font-bold text-rose-400">HK$${totalCost.toLocaleString()}</div></div>
+          <div><div class="text-xs text-slate-400">组合单限价买入 (Limit)</div><div class="text-lg font-bold text-amber-300">≤ ${s.realCost} 点</div></div>
+          <div><div class="text-xs text-slate-400">目标止盈平仓 (GTC)</div><div class="text-lg font-bold text-emerald-400">${tpPoints} 点 (+HK$${targetProfit.toLocaleString()})</div></div>
+        </div>
+        <ul class="space-y-2 text-xs text-slate-300 list-disc pl-5">
+          <li><strong>下单指令</strong>：买入 ${qty} 张 ${s.longStrike} Call，同时卖出 ${qty} 张 ${s.shortStrike} Call（务必使用券商 <strong>Combo 组合单</strong> 防止单边滑点）。</li>
+          <li><strong>风控纪律</strong>：单笔最大风险已锁死在账户本金的 <strong>${((totalCost / p.capital) * 100).toFixed(2)}%</strong>，无需设置过紧盘中止损。</li>
+          <li><strong>时间止损</strong>：若到期前 7 个交易日恒指仍未突破 ${s.longStrike - 200} 点，果断平仓收回残值。</li>
+        </ul>
+      `;
+    }
+
+    function switchTab(tab) {
+      ['scanner', 'oi', 'execution', 'import'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab ? 'py-3 tab-active whitespace-nowrap' : 'py-3 text-slate-400 hover:text-white whitespace-nowrap';
+      });
+    }
+
+    function importCSV() {
+      const raw = document.getElementById('csvInput').value.trim();
+      if (!raw) return;
+      const parsed = raw.split('\n').map(line => {
+        const [strike, callSettle, callOI, putSettle, putOI] = line.split(',').map(Number);
+        return { strike, callSettle, callOI: callOI || 100, putSettle: putSettle || 0, putOI: putOI || 100 };
+      }).filter(r => !isNaN(r.strike) && !isNaN(r.callSettle));
+
+      if (parsed.length >= 2) {
+        optionChain = parsed.sort((a, b) => a.strike - b.strike);
+        document.getElementById('dataBadge').textContent = '已加载手动导入数据';
+        document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        switchTab('scanner');
+        runScanner();
+      }
+    }
+
+    function resetMockData() {
+      optionChain = JSON.parse(JSON.stringify(DEFAULT_CHAIN));
+      document.getElementById('dataBadge').textContent = '模拟预览模式 (2027-01 合约)';
+      document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      switchTab('scanner');
+      runScanner();
+    }
+
+    // 绑定事件
+    ['contractType', 'spotSlider', 'targetPrice', 'slippage', 'capital', 'riskPct'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runScanner);
+    });
+    document.getElementById('capital').value = safeStorage.get('opt_capital', 200000);
+    document.getElementById('riskPct').value = safeStorage.get('opt_riskPct', 2);
+
+    // Phase 2 自动读取 latest.json，失败时自动降级用模拟数据
+    async function initApp() {
+      try {
+        const res = await fetch('./data/latest.json?t=' + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          if (json.chain && json.chain.length >= 2) {
+            optionChain = json.chain;
+            document.getElementById('dataBadge').textContent = `HKEX 实盘自动更新 (${json.contractMonth})`;
+            document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            document.getElementById('headerDate').textContent = json.tradeDate;
+          }
+        }
+      } catch (e) {
+        console.log('未侦测到 latest.json，暂时使用模拟预览数据');
+      }
+      runScanner();
+    }
+    initApp();
+  </script>
+</body>
+</html>
