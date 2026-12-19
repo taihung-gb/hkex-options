@@ -28,7 +28,7 @@ def get_next_month_code():
     return f"{month_abbr}-{short_year}", f"{year}-{month:02d}"
 
 def fetch_latest_report():
-    """從今天起倒數 7 天，自動尋找最新一份港交所恒指期權每日報告 (hsioYYMMDD.htm)"""
+    """由今日起倒數 7 日，自動尋找最新一份港交所恒指期權每日報告 (hsioYYMMDD.htm)"""
     hkt = timezone(timedelta(hours=8))
     now = datetime.now(hkt)
     for i in range(0, 8):
@@ -53,89 +53,60 @@ def parse_hkex_hsio(html_text, fallback_date):
     trade_date = date_match.group(1).strip() if date_match else fallback_date
 
     target_code, target_label = get_next_month_code()
-    alt_code = target_code.replace("-", " ")
     print(f"報告日期: {trade_date} | 目標抓取下月合約: {target_code} ({target_label})")
 
     chain_map = {}
-    in_target_section = False
-    current_type = None  # 'C' or 'P'
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line:
+        if not line.startswith(target_code) or "|" not in line:
             continue
 
-        # 偵測是否進入目標月份區塊 (例如 "JAN-27" 或 "JAN 27")
-        if target_code in line or alt_code in line:
-            # 情況 A：單行格式，如 "C JAN-27 23000 468 164 21 ..."
-            m_inline = re.match(
-                r"^([CP])\s+" + re.escape(target_code) + r"\s+(\d{4,5})\s+(.*)$",
-                line.replace(",", "")
-            )
-            if m_inline:
-                opt_type = m_inline.group(1)
-                strike = int(m_inline.group(2))
-                rest = re.split(r"\s+", m_inline.group(3).strip())
-                nums = [int(x) for x in rest if re.match(r"^-?\d+$", x)]
-                if len(nums) >= 6:
-                    # 欄位順序通常為: VOLUME, O.Q.P.(結算價), IV%, HIGH, LOW, OPEN INTEREST, CHANGE
-                    settle = abs(nums[1])
-                    oi = abs(nums[-2])
-                    if strike not in chain_map:
-                        chain_map[strike] = {"strike": strike, "callSettle": 0, "callOI": 0, "putSettle": 0, "putOI": 0}
-                    if opt_type == "C":
-                        chain_map[strike]["callSettle"] = settle
-                        chain_map[strike]["callOI"] = oi
-                    else:
-                        chain_map[strike]["putSettle"] = settle
-                        chain_map[strike]["putOI"] = oi
+        # 港交所真實格式用 '|' 分成 3 段:
+        # 段0: JAN-27  23000  C  [夜盤5欄]
+        # 段1: [日盤開, 高, 低, 結算價(O.Q.P.), 升跌, IV%, 日盤成交]
+        # 段2: [合約高, 合約低, 總成交, 未平倉量(OI), OI增減]
+        sections = [s.strip() for s in line.split("|")]
+        if len(sections) < 3:
+            continue
+
+        left_parts = re.split(r"\s+", sections[0].replace(",", ""))
+        mid_parts = re.split(r"\s+", sections[1].replace(",", ""))
+        right_parts = re.split(r"\s+", sections[2].replace(",", ""))
+
+        if len(left_parts) < 3 or len(mid_parts) < 4 or len(right_parts) < 4:
+            continue
+
+        try:
+            strike = int(left_parts[1])
+            opt_type = left_parts[2].upper()
+            if opt_type not in ("C", "P"):
                 continue
 
-            # 情況 B：區塊標題格式 (包含 CALL / PUT)
-            if "CALL" in line.upper():
-                in_target_section = True
-                current_type = "C"
-                continue
-            elif "PUT" in line.upper():
-                in_target_section = True
-                current_type = "P"
-                continue
+            # 段1第4欄(index 3) = 官方結算價 (O.Q.P.)
+            settle = int(mid_parts[3]) if mid_parts[3].lstrip("+-").isdigit() else 0
+            # 段2倒數第2欄(index -2) = 未平倉合約 (Open Interest)
+            oi = int(right_parts[-2]) if right_parts[-2].lstrip("+-").isdigit() else 0
 
-        # 如果進入了其他月份區塊則退出
-        if in_target_section and re.search(r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[-\s]\d{2}", line):
-            if target_code not in line and alt_code not in line:
-                in_target_section = False
-                current_type = None
-                continue
+            if strike not in chain_map:
+                chain_map[strike] = {
+                    "strike": strike,
+                    "callSettle": 0, "callOI": 0,
+                    "putSettle": 0, "putOI": 0
+                }
 
-        # 情況 B 的數據行：以 4-5 位行權價開頭
-        if in_target_section and current_type:
-            m_row = re.match(r"^(\d{4,5})\s+(.*)$", line.replace(",", ""))
-            if m_row:
-                strike = int(m_row.group(1))
-                rest = re.split(r"\s+", m_row.group(2).strip())
-                # 抽出所有數字（保留 '-' 為 0）
-                vals = [int(x) if re.match(r"^-?\d+$", x) else 0 for x in rest]
-                if len(vals) >= 4:
-                    # 港交所全表常見欄位: OPEN, HIGH, LOW, O.Q.P.(結算價), CHG, IV%, VOL, OI
-                    # 透過標準位置提取結算價與 OI
-                    oi = abs(vals[-1])
-                    settle = abs(vals[3]) if len(vals) >= 7 else abs(vals[1])
-                    if strike not in chain_map:
-                        chain_map[strike] = {"strike": strike, "callSettle": 0, "callOI": 0, "putSettle": 0, "putOI": 0}
-                    if current_type == "C":
-                        chain_map[strike]["callSettle"] = settle
-                        chain_map[strike]["callOI"] = oi
-                    else:
-                        chain_map[strike]["putSettle"] = settle
-                        chain_map[strike]["putOI"] = oi
+            if opt_type == "C":
+                chain_map[strike]["callSettle"] = settle
+                chain_map[strike]["callOI"] = oi
+            else:
+                chain_map[strike]["putSettle"] = settle
+                chain_map[strike]["putOI"] = oi
+        except (ValueError, IndexError):
+            continue
 
     chain_list = sorted(chain_map.values(), key=lambda x: x["strike"])
 
-    if len(chain_list) < 3:
-        # 印出報告前 40 行含數字的樣本，方便萬一改版時即時對齊
-        sample = [l.strip() for l in text.splitlines() if target_code in l or "23000" in l][:15]
-        print("診斷樣本行:", sample)
+    if len(chain_list) < 5:
         raise RuntimeError(f"解析失敗：只找到 {len(chain_list)} 個有效行權價，保留舊數據不覆蓋。")
 
     payload = {
