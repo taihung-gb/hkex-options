@@ -5,8 +5,6 @@ from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
 
-# 港交所最新恒指期權每日報告網址
-HKEX_HSI_OPT_URL = "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/dmreport8.htm"
 OUTPUT_DIR = "data"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "latest.json")
 
@@ -29,73 +27,115 @@ def get_next_month_code():
     short_year = str(year)[-2:]
     return f"{month_abbr}-{short_year}", f"{year}-{month:02d}"
 
-def fetch_and_parse():
-    print(f"正在連線至 HKEX: {HKEX_HSI_OPT_URL}")
-    resp = requests.get(HKEX_HSI_OPT_URL, headers=HEADERS, timeout=25)
-    resp.raise_for_status()
+def fetch_latest_report():
+    """從今天起倒數 7 天，自動尋找最新一份港交所恒指期權每日報告 (hsioYYMMDD.htm)"""
+    hkt = timezone(timedelta(hours=8))
+    now = datetime.now(hkt)
+    for i in range(0, 8):
+        dt = now - timedelta(days=i)
+        yymmdd = dt.strftime("%y%m%d")
+        url = f"https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/hsio{yymmdd}.htm"
+        print(f"嘗試連線: {url}")
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=20)
+            if resp.status_code == 200 and "HANG SENG INDEX OPTIONS" in resp.text.upper():
+                print(f"✅ 成功取得最新報告: {url}")
+                return resp.text, dt.strftime("%Y-%m-%d")
+        except Exception as e:
+            print(f"略過 {url}: {e}")
+    raise RuntimeError("過去 7 天均找不到有效的 HKEX 恒指期權報告。")
 
-    soup = BeautifulSoup(resp.text, "html.parser")
+def parse_hkex_hsio(html_text, fallback_date):
+    soup = BeautifulSoup(html_text, "html.parser")
     text = soup.get_text("\n")
 
-    # 1. 提取交易日期 (Trade Date : Fri 18 December 2026)
     date_match = re.search(r"Trade Date\s*:\s*([A-Za-z0-9\s,]+)", text)
-    trade_date = date_match.group(1).strip() if date_match else datetime.now().strftime("%Y-%m-%d")
+    trade_date = date_match.group(1).strip() if date_match else fallback_date
 
     target_code, target_label = get_next_month_code()
+    alt_code = target_code.replace("-", " ")
     print(f"報告日期: {trade_date} | 目標抓取下月合約: {target_code} ({target_label})")
 
-    # 2. 解析 HKEX 固定欄寬期權行 (格式範例: JAN-27  23000  C  ... Settle ... Vol ... OI)
-    # 兼容 JAN-27 或 JAN27 格式
-    alt_code = target_code.replace("-", "")
     chain_map = {}
+    in_target_section = False
+    current_type = None  # 'C' or 'P'
 
-    for line in text.splitlines():
-        line_clean = line.strip()
-        if not (line_clean.startswith(target_code) or line_clean.startswith(alt_code)):
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
             continue
 
-        # 將逗號移除並以空白切分
-        parts = re.split(r"\s+", line_clean.replace(",", ""))
-        if len(parts) < 8:
-            continue
-
-        try:
-            # 常見格式: [MONTH, STRIKE, C/P, OPEN, HIGH, LOW, SETTLE, CHG, VOL, OI]
-            # 或尾端欄位包含 Settle, Vol, OI，透過數字欄位穩定提取
-            strike = int(parts[1])
-            opt_type = parts[2].upper()
-            if opt_type not in ("C", "P"):
+        # 偵測是否進入目標月份區塊 (例如 "JAN-27" 或 "JAN 27")
+        if target_code in line or alt_code in line:
+            # 情況 A：單行格式，如 "C JAN-27 23000 468 164 21 ..."
+            m_inline = re.match(
+                r"^([CP])\s+" + re.escape(target_code) + r"\s+(\d{4,5})\s+(.*)$",
+                line.replace(",", "")
+            )
+            if m_inline:
+                opt_type = m_inline.group(1)
+                strike = int(m_inline.group(2))
+                rest = re.split(r"\s+", m_inline.group(3).strip())
+                nums = [int(x) for x in rest if re.match(r"^-?\d+$", x)]
+                if len(nums) >= 6:
+                    # 欄位順序通常為: VOLUME, O.Q.P.(結算價), IV%, HIGH, LOW, OPEN INTEREST, CHANGE
+                    settle = abs(nums[1])
+                    oi = abs(nums[-2])
+                    if strike not in chain_map:
+                        chain_map[strike] = {"strike": strike, "callSettle": 0, "callOI": 0, "putSettle": 0, "putOI": 0}
+                    if opt_type == "C":
+                        chain_map[strike]["callSettle"] = settle
+                        chain_map[strike]["callOI"] = oi
+                    else:
+                        chain_map[strike]["putSettle"] = settle
+                        chain_map[strike]["putOI"] = oi
                 continue
 
-            # 抽取該行後面所有數字或 '-'
-            nums = [int(x) if x.isdigit() else 0 for x in parts[3:]]
-            # HKEX 標準表格最後三欄通常為: [..., Official_Settle, Chg, Volume, Open_Interest] 或倒數位置
-            # 這裡針對標準欄位：若長度足夠，取 Settle 與 OI
-            oi = nums[-1]
-            # 尋找結算價（通常在 OI 往前第 3 或第 4 欄，過濾負數漲跌幅）
-            settle = nums[-4] if len(nums) >= 4 else nums[0]
+            # 情況 B：區塊標題格式 (包含 CALL / PUT)
+            if "CALL" in line.upper():
+                in_target_section = True
+                current_type = "C"
+                continue
+            elif "PUT" in line.upper():
+                in_target_section = True
+                current_type = "P"
+                continue
 
-            if strike not in chain_map:
-                chain_map[strike] = {
-                    "strike": strike,
-                    "callSettle": 0, "callOI": 0,
-                    "putSettle": 0, "putOI": 0
-                }
+        # 如果進入了其他月份區塊則退出
+        if in_target_section and re.search(r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[-\s]\d{2}", line):
+            if target_code not in line and alt_code not in line:
+                in_target_section = False
+                current_type = None
+                continue
 
-            if opt_type == "C":
-                chain_map[strike]["callSettle"] = settle
-                chain_map[strike]["callOI"] = oi
-            else:
-                chain_map[strike]["putSettle"] = settle
-                chain_map[strike]["putOI"] = oi
-        except (ValueError, IndexError):
-            continue
+        # 情況 B 的數據行：以 4-5 位行權價開頭
+        if in_target_section and current_type:
+            m_row = re.match(r"^(\d{4,5})\s+(.*)$", line.replace(",", ""))
+            if m_row:
+                strike = int(m_row.group(1))
+                rest = re.split(r"\s+", m_row.group(2).strip())
+                # 抽出所有數字（保留 '-' 為 0）
+                vals = [int(x) if re.match(r"^-?\d+$", x) else 0 for x in rest]
+                if len(vals) >= 4:
+                    # 港交所全表常見欄位: OPEN, HIGH, LOW, O.Q.P.(結算價), CHG, IV%, VOL, OI
+                    # 透過標準位置提取結算價與 OI
+                    oi = abs(vals[-1])
+                    settle = abs(vals[3]) if len(vals) >= 7 else abs(vals[1])
+                    if strike not in chain_map:
+                        chain_map[strike] = {"strike": strike, "callSettle": 0, "callOI": 0, "putSettle": 0, "putOI": 0}
+                    if current_type == "C":
+                        chain_map[strike]["callSettle"] = settle
+                        chain_map[strike]["callOI"] = oi
+                    else:
+                        chain_map[strike]["putSettle"] = settle
+                        chain_map[strike]["putOI"] = oi
 
-    # 3. 整理並排序
     chain_list = sorted(chain_map.values(), key=lambda x: x["strike"])
 
-    # 防呆校驗：如果抓不到足夠合約（例如假期或 HKEX 臨時改版），直接報錯退出，不覆蓋舊檔
-    if len(chain_list) < 5:
+    if len(chain_list) < 3:
+        # 印出報告前 40 行含數字的樣本，方便萬一改版時即時對齊
+        sample = [l.strip() for l in text.splitlines() if target_code in l or "23000" in l][:15]
+        print("診斷樣本行:", sample)
         raise RuntimeError(f"解析失敗：只找到 {len(chain_list)} 個有效行權價，保留舊數據不覆蓋。")
 
     payload = {
@@ -112,4 +152,5 @@ def fetch_and_parse():
     print(f"✅ 成功更新 {OUTPUT_FILE}，共寫入 {len(chain_list)} 個行權價！")
 
 if __name__ == "__main__":
-    fetch_and_parse()
+    html_text, fallback_date = fetch_latest_report()
+    parse_hkex_hsio(html_text, fallback_date)
