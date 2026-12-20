@@ -16,19 +16,22 @@ MONTH_MAP = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
     "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12
 }
+INV_MONTH = {v: k for k, v in MONTH_MAP.items()}
 
-def get_next_month_code():
-    """計算下一個合約月份代碼，例如 2026年12月 -> ('JAN-27', '2027-01')"""
+def get_target_months():
+    """同時取得即月同下月合約代碼，例如 ('DEC-26', '2026-12') 同 ('JAN-27', '2027-01')"""
     hkt = timezone(timedelta(hours=8))
     now = datetime.now(hkt)
-    year = now.year + (1 if now.month == 12 else 0)
-    month = 1 if now.month == 12 else now.month + 1
-    month_abbr = [k for k, v in MONTH_MAP.items() if v == month][0]
-    short_year = str(year)[-2:]
-    return f"{month_abbr}-{short_year}", f"{year}-{month:02d}"
+    targets = []
+    for offset in (0, 1):
+        y = now.year + ((now.month - 1 + offset) // 12)
+        m = ((now.month - 1 + offset) % 12) + 1
+        code = f"{INV_MONTH[m]}-{str(y)[-2:]}"
+        label = f"{y}-{m:02d}"
+        targets.append((code, label))
+    return targets
 
 def fetch_latest_report():
-    """由今日起倒數 7 日，自動尋找最新一份港交所恒指期權每日報告 (hsioYYMMDD.htm)"""
     hkt = timezone(timedelta(hours=8))
     now = datetime.now(hkt)
     for i in range(0, 8):
@@ -52,20 +55,24 @@ def parse_hkex_hsio(html_text, fallback_date):
     date_match = re.search(r"Trade Date\s*:\s*([A-Za-z0-9\s,]+)", text)
     trade_date = date_match.group(1).strip() if date_match else fallback_date
 
-    target_code, target_label = get_next_month_code()
-    print(f"報告日期: {trade_date} | 目標抓取下月合約: {target_code} ({target_label})")
-
-    chain_map = {}
+    targets = get_target_months()
+    code_to_label = {code: label for code, label in targets}
+    contracts = {label: {} for _, label in targets}
+    print(f"報告日期: {trade_date} | 目標抓取合約: {list(code_to_label.keys())}")
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line.startswith(target_code) or "|" not in line:
+        if "|" not in line:
             continue
 
-        # 港交所真實格式用 '|' 分成 3 段:
-        # 段0: JAN-27  23000  C  [夜盤5欄]
-        # 段1: [日盤開, 高, 低, 結算價(O.Q.P.), 升跌, IV%, 日盤成交]
-        # 段2: [合約高, 合約低, 總成交, 未平倉量(OI), OI增減]
+        matched_code = None
+        for code in code_to_label:
+            if line.startswith(code):
+                matched_code = code
+                break
+        if not matched_code:
+            continue
+
         sections = [s.strip() for s in line.split("|")]
         if len(sections) < 3:
             continue
@@ -83,44 +90,48 @@ def parse_hkex_hsio(html_text, fallback_date):
             if opt_type not in ("C", "P"):
                 continue
 
-            # 段1第4欄(index 3) = 官方結算價 (O.Q.P.)
             settle = int(mid_parts[3]) if mid_parts[3].lstrip("+-").isdigit() else 0
-            # 段2倒數第2欄(index -2) = 未平倉合約 (Open Interest)
             oi = int(right_parts[-2]) if right_parts[-2].lstrip("+-").isdigit() else 0
 
-            if strike not in chain_map:
-                chain_map[strike] = {
-                    "strike": strike,
-                    "callSettle": 0, "callOI": 0,
-                    "putSettle": 0, "putOI": 0
-                }
+            label = code_to_label[matched_code]
+            cmap = contracts[label]
+            if strike not in cmap:
+                cmap[strike] = {"strike": strike, "callSettle": 0, "callOI": 0, "putSettle": 0, "putOI": 0}
 
             if opt_type == "C":
-                chain_map[strike]["callSettle"] = settle
-                chain_map[strike]["callOI"] = oi
+                cmap[strike]["callSettle"] = settle
+                cmap[strike]["callOI"] = oi
             else:
-                chain_map[strike]["putSettle"] = settle
-                chain_map[strike]["putOI"] = oi
+                cmap[strike]["putSettle"] = settle
+                cmap[strike]["putOI"] = oi
         except (ValueError, IndexError):
             continue
 
-    chain_list = sorted(chain_map.values(), key=lambda x: x["strike"])
+    final_contracts = {}
+    for _, label in targets:
+        clist = sorted(contracts[label].values(), key=lambda x: x["strike"])
+        if len(clist) >= 5:
+            final_contracts[label] = clist
+            print(f"✅ {label} 寫入 {len(clist)} 個行權價")
 
-    if len(chain_list) < 5:
-        raise RuntimeError(f"解析失敗：只找到 {len(chain_list)} 個有效行權價，保留舊數據不覆蓋。")
+    if not final_contracts:
+        raise RuntimeError("解析失敗：找不到任何有效月份數據。")
+
+    default_label = targets[1][1] if targets[1][1] in final_contracts else list(final_contracts.keys())[0]
 
     payload = {
         "tradeDate": trade_date,
-        "contractMonth": target_label,
+        "contractMonth": default_label,
         "updatedAtHKT": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M HKT"),
-        "chain": chain_list
+        "chain": final_contracts[default_label],
+        "contracts": final_contracts
     }
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"✅ 成功更新 {OUTPUT_FILE}，共寫入 {len(chain_list)} 個行權價！")
+    print(f"✅ 成功更新 {OUTPUT_FILE}，包含月份: {list(final_contracts.keys())}")
 
 if __name__ == "__main__":
     html_text, fallback_date = fetch_latest_report()
