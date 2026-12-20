@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKEX 恒指期權量化策略終端 v2.1</title>
+  <title>HKEX 恒指期權量化策略終端 v2.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -19,7 +19,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v2.1</span></h1>
+        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v2.2</span></h1>
         <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬預覽模式 (2027-01 合約)</span>
       </div>
       <div class="flex items-center gap-4 text-xs text-slate-400">
@@ -45,9 +45,15 @@
     </div>
   </section>
 
-  <!-- 核心參數控制面板 -->
+  <!-- 核心參數控制面板（新增：合約月份切換） -->
   <section class="bg-slate-900/60 border-b border-slate-800 px-4 py-4">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-6 gap-3">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-7 gap-3">
+      <div class="bg-slate-900 p-2.5 rounded-lg border border-emerald-500/40">
+        <label class="block text-xs text-emerald-300 font-semibold mb-1">合約月份</label>
+        <select id="contractMonth" onchange="switchContractMonth()" class="w-full bg-slate-800 text-sm text-emerald-300 font-mono font-bold rounded px-2 py-1 border border-slate-700">
+          <option value="2027-01">2027-01 (下月)</option>
+        </select>
+      </div>
       <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
         <label class="block text-xs text-slate-400 mb-1">合約類型</label>
         <select id="contractType" class="w-full bg-slate-800 text-sm text-white rounded px-2 py-1 border border-slate-700">
@@ -105,7 +111,7 @@
               <h2 id="scannerTitle" class="text-base font-bold text-white">最佳 買方牛市價差 (Debit Call Spread) 推薦榜</h2>
               <p class="text-xs text-slate-400">按滑點修正後的盈虧比／綜合評分排序，點擊任意行查看盈虧曲線</p>
             </div>
-            <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300">下月合約</span>
+            <span id="activeMonthTag" class="text-xs px-2 py-1 rounded bg-slate-800 text-emerald-300 font-mono">2027-01</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -170,7 +176,7 @@
         </div>
       </div>
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-        <h2 class="text-base font-bold text-white mb-3">下月合約未平倉量 (OI) 分佈圖</h2>
+        <h2 class="text-base font-bold text-white mb-3">當前合約未平倉量 (OI) 分佈圖</h2>
         <div class="h-72"><canvas id="oiChart"></canvas></div>
       </div>
     </div>
@@ -231,7 +237,9 @@
       CREDIT_CALL: { shortName: '🛡️ 賣方熊市 (Credit Call)', name: '賣方熊市收租 (Credit Call Spread)',desc: '適合睇唔升／牛皮：賣低行權價 Call + 買高行權價 Call（高勝率收期權金）', isCredit: true,  color: '#f59e0b' }
     };
 
-    let optionChain = JSON.parse(JSON.stringify(DEFAULT_CHAIN));
+    let allContracts = { '2027-01': JSON.parse(JSON.stringify(DEFAULT_CHAIN)) };
+    let activeMonth = '2027-01';
+    let optionChain = allContracts['2027-01'];
     let currentStrategy = 'DEBIT_CALL';
     let baseSpot = 22000;
     let selectedSpread = null;
@@ -271,6 +279,18 @@
         capital: Number(document.getElementById('capital').value),
         riskPct: Number(document.getElementById('riskPct').value)
       };
+    }
+
+    function switchContractMonth() {
+      const sel = document.getElementById('contractMonth').value;
+      if (!allContracts[sel]) return;
+      activeMonth = sel;
+      optionChain = allContracts[sel];
+      selectedSpread = null;
+      autoCenterSpot(optionChain);
+      document.getElementById('activeMonthTag').textContent = sel;
+      document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${sel})`;
+      runScanner();
     }
 
     function scanStrategy(stratKey, p) {
@@ -491,7 +511,7 @@
           <div><div class="text-xs text-slate-400">${meta.isCredit ? '限價賣出收租' : '限價買入成本'}</div><div class="text-lg font-bold text-amber-300">${s.netVal} 點</div></div>
           <div><div class="text-xs text-slate-400">${meta.isCredit ? '50%鎖利買回 (GTC)' : '3倍目標止盈 (GTC)'}</div><div class="text-lg font-bold text-emerald-400">${tpPoints} 點 (+HK$${profitVal.toLocaleString()})</div></div>
         </div>
-        <p class="text-xs text-slate-300">落盤組合：<strong>${s.label} (${s.optType})</strong>，佔總本金風險 <strong>${((totalRisk / p.capital) * 100).toFixed(2)}%</strong>，務必使用券商 Combo 組合單下單。</p>`;
+        <p class="text-xs text-slate-300">合約月份：<strong>${activeMonth}</strong> ｜ 落盤組合：<strong>${s.label} (${s.optType})</strong>，佔總本金風險 <strong>${((totalRisk / p.capital) * 100).toFixed(2)}%</strong>，務必使用券商 Combo 組合單下單。</p>`;
     }
 
     function switchTab(tab) {
@@ -533,13 +553,24 @@
         const res = await fetch('./data/latest.json?t=' + Date.now());
         if (res.ok) {
           const json = await res.json();
-          if (json.chain && json.chain.length >= 2) {
+          if (json.contracts && Object.keys(json.contracts).length > 0) {
+            allContracts = json.contracts;
+            const keys = Object.keys(allContracts).sort();
+            const sel = document.getElementById('contractMonth');
+            sel.innerHTML = keys.map((k, idx) => `<option value="${k}">${k} ${idx === 0 ? '(即月)' : '(下月)'}</option>`).join('');
+            activeMonth = json.contractMonth && allContracts[json.contractMonth] ? json.contractMonth : keys[keys.length - 1];
+            sel.value = activeMonth;
+            optionChain = allContracts[activeMonth];
+          } else if (json.chain && json.chain.length >= 2) {
+            activeMonth = json.contractMonth || '2027-01';
+            allContracts = { [activeMonth]: json.chain };
             optionChain = json.chain;
-            autoCenterSpot(optionChain);
-            document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${json.contractMonth})`;
-            document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-            document.getElementById('headerDate').textContent = json.tradeDate;
           }
+          autoCenterSpot(optionChain);
+          document.getElementById('activeMonthTag').textContent = activeMonth;
+          document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${activeMonth})`;
+          document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          document.getElementById('headerDate').textContent = json.tradeDate;
         }
       } catch (e) { console.log('使用模擬預覽數據'); }
       runScanner();
