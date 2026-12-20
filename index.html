@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKEX 恒指期權量化策略終端 v2.2</title>
+  <title>HKEX 恒指期權量化策略終端 v3.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -19,12 +19,12 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v2.2</span></h1>
-        <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬預覽模式 (2027-01 合約)</span>
+        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v3.0</span></h1>
+        <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬預覽模式</span>
       </div>
       <div class="flex items-center gap-4 text-xs text-slate-400">
         <span>標的：<strong class="text-white" id="headerContract">大恒指 HSI (HK$50/點)</strong></span>
-        <span>數據日期：<strong class="text-slate-200" id="headerDate">2026-12-18 (收盤)</strong></span>
+        <span>數據日期：<strong class="text-slate-200" id="headerDate">-</strong></span>
         <a href="https://github.com/taihung-gb/hkex-options/actions/workflows/daily_scan.yml" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">🔄 手動更新數據</a>
       </div>
     </div>
@@ -39,13 +39,14 @@
         <button onclick="setStrategy('CREDIT_PUT')" id="btn-CREDIT_PUT" class="px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300">💰 賣方牛市收租 (Credit Put)</button>
         <button onclick="setStrategy('CREDIT_CALL')" id="btn-CREDIT_CALL" class="px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300">🛡️ 賣方熊市收租 (Credit Call)</button>
         <span class="text-slate-700 hidden sm:inline">|</span>
-        <button onclick="openCompareView()" id="btn-COMPARE" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400">⚖️ 一鍵對比 4 大策略</button>
+        <button onclick="openCompareView()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400">⚖️ 一鍵對比 4 大策略</button>
+        <button onclick="switchTab('uoa')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white border border-amber-400">🔥 大戶異動雷達</button>
       </div>
       <div id="strategyDesc" class="text-xs text-slate-400">適合睇升：買低行權價 Call + 賣高行權價 Call（以小博大，風險封頂）</div>
     </div>
   </section>
 
-  <!-- 核心參數控制面板（新增：合約月份切換） -->
+  <!-- 核心參數控制面板 -->
   <section class="bg-slate-900/60 border-b border-slate-800 px-4 py-4">
     <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-7 gap-3">
       <div class="bg-slate-900 p-2.5 rounded-lg border border-emerald-500/40">
@@ -92,11 +93,12 @@
   <!-- 導航 Tabs -->
   <nav class="bg-slate-900 border-b border-slate-800 px-4">
     <div class="max-w-7xl mx-auto flex gap-6 text-sm overflow-x-auto">
-      <button onclick="switchTab('scanner')" id="tab-scanner" class="py-3 tab-active whitespace-nowrap">1. 價差掃描器 (Scanner)</button>
-      <button onclick="switchTab('compare')" id="tab-compare" class="py-3 text-indigo-400 hover:text-indigo-300 font-semibold whitespace-nowrap">2. ⚖️ 4 大策略對比評分</button>
-      <button onclick="switchTab('oi')" id="tab-oi" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">3. 大戶 OI 雷達</button>
-      <button onclick="switchTab('execution')" id="tab-execution" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">4. 倉位與落盤執行單</button>
-      <button onclick="switchTab('import')" id="tab-import" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">5. 手動導入兜底</button>
+      <button onclick="switchTab('scanner')" id="tab-scanner" class="py-3 tab-active whitespace-nowrap">1. 價差掃描器</button>
+      <button onclick="switchTab('compare')" id="tab-compare" class="py-3 text-indigo-400 hover:text-indigo-300 font-semibold whitespace-nowrap">2. ⚖️ 4 大策略對比</button>
+      <button onclick="switchTab('uoa')" id="tab-uoa" class="py-3 text-amber-400 hover:text-amber-300 font-semibold whitespace-nowrap">3. 🔥 大戶異動雷達 (UOA)</button>
+      <button onclick="switchTab('oi')" id="tab-oi" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">4. 大戶 OI 雷達</button>
+      <button onclick="switchTab('execution')" id="tab-execution" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">5. 倉位與執行單</button>
+      <button onclick="switchTab('import')" id="tab-import" class="py-3 text-slate-400 hover:text-white whitespace-nowrap">6. 手動導入</button>
     </div>
   </nav>
 
@@ -131,7 +133,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: 4 大策略終極對比 -->
+    <!-- TAB 2: 4 大策略對比 -->
     <div id="view-compare" class="hidden space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="compareWinnerCards"></div>
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-4">
@@ -143,14 +145,7 @@
           <table class="w-full text-left text-xs">
             <thead class="text-slate-400 border-b border-slate-800">
               <tr>
-                <th class="py-2.5 px-2">策略類型</th>
-                <th class="py-2.5 px-2">最佳組合</th>
-                <th class="py-2.5 px-2">單組最大風險</th>
-                <th class="py-2.5 px-2">單組最大盈利</th>
-                <th class="py-2.5 px-2">盈虧比 (R/R)</th>
-                <th class="py-2.5 px-2">市場隱含勝率</th>
-                <th class="py-2.5 px-2">性價比指數</th>
-                <th class="py-2.5 px-2 text-right">操作</th>
+                <th class="py-2.5 px-2">策略類型</th><th class="py-2.5 px-2">最佳組合</th><th class="py-2.5 px-2">單組最大風險</th><th class="py-2.5 px-2">單組最大盈利</th><th class="py-2.5 px-2">盈虧比</th><th class="py-2.5 px-2">隱含勝率</th><th class="py-2.5 px-2">性價比指數</th><th class="py-2.5 px-2 text-right">操作</th>
               </tr>
             </thead>
             <tbody id="compareTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
@@ -159,21 +154,67 @@
       </div>
     </div>
 
-    <!-- TAB 3: 大戶 OI 雷達 -->
+    <!-- TAB 3: 大戶異動雷達 (UOA) -->
+    <div id="view-uoa" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="uoaSummaryCards"></div>
+
+      <div class="bg-slate-900 rounded-xl border border-slate-800 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">🔥 即月 + 下月大戶異常成交監察榜 (UOA)</h2>
+            <p id="uoaDbStatus" class="text-xs text-slate-400">數據庫基準：等待載入歷史交易日數據...</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <select id="uoaMonthFilter" onchange="renderUOAView()" class="bg-slate-800 text-slate-200 rounded px-2.5 py-1.5 border border-slate-700">
+              <option value="ALL">全部月份 (即月+下月)</option>
+            </select>
+            <select id="uoaTypeFilter" onchange="renderUOAView()" class="bg-slate-800 text-slate-200 rounded px-2.5 py-1.5 border border-slate-700">
+              <option value="ALL">Call + Put</option>
+              <option value="Call">只看 Call</option>
+              <option value="Put">只看 Put</option>
+            </select>
+            <select id="uoaMinRatio" onchange="renderUOAView()" class="bg-slate-800 text-amber-300 rounded px-2.5 py-1.5 border border-slate-700">
+              <option value="1.5">異動 ≥ 1.5 倍</option>
+              <option value="2.0" selected>異動 ≥ 2.0 倍</option>
+              <option value="3.0">異動 ≥ 3.0 倍</option>
+              <option value="5.0">異動 ≥ 5.0 倍</option>
+            </select>
+            <select id="uoaMinVol" onchange="renderUOAView()" class="bg-slate-800 text-slate-200 rounded px-2.5 py-1.5 border border-slate-700">
+              <option value="50">成交 ≥ 50 張</option>
+              <option value="150" selected>成交 ≥ 150 張</option>
+              <option value="300">成交 ≥ 300 張</option>
+              <option value="500">成交 ≥ 500 張</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-2">合約月份</th>
+                <th class="py-2.5 px-2">行權價 & 方向</th>
+                <th class="py-2.5 px-2">結算價</th>
+                <th class="py-2.5 px-2">當日成交</th>
+                <th class="py-2.5 px-2">歷史均量</th>
+                <th class="py-2.5 px-2">異動倍數</th>
+                <th class="py-2.5 px-2">OI (增減)</th>
+                <th class="py-2.5 px-2">IV% (變化)</th>
+                <th class="py-2.5 px-2">大戶動向研判</th>
+              </tr>
+            </thead>
+            <tbody id="uoaTableBody" class="divide-y divide-slate-800/60 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 大戶 OI 雷達 -->
     <div id="view-oi" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <div class="text-xs text-slate-400">上方 Call OI 最大阻力牆</div>
-          <div id="callWallVal" class="text-2xl font-bold text-rose-400 font-mono mt-1">-</div>
-        </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <div class="text-xs text-slate-400">下方 Put OI 最大支撐牆</div>
-          <div id="putWallVal" class="text-2xl font-bold text-emerald-400 font-mono mt-1">-</div>
-        </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/40">
-          <div class="text-xs text-amber-300 font-semibold">⚠ 策略匹配建議</div>
-          <div class="text-xs text-slate-300 mt-1.5">買方價差（Debit）避開撞向重 OI 牆；賣方收租（Credit）將 Short 腿放於 OI 牆外。</div>
-        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><div class="text-xs text-slate-400">上方 Call OI 最大阻力牆</div><div id="callWallVal" class="text-2xl font-bold text-rose-400 font-mono mt-1">-</div></div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><div class="text-xs text-slate-400">下方 Put OI 最大支撐牆</div><div id="putWallVal" class="text-2xl font-bold text-emerald-400 font-mono mt-1">-</div></div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-amber-500/40"><div class="text-xs text-amber-300 font-semibold">⚠ 策略匹配建議</div><div class="text-xs text-slate-300 mt-1.5">買方價差（Debit）避開撞向重 OI 牆；賣方收租（Credit）將 Short 腿放於 OI 牆外。</div></div>
       </div>
       <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
         <h2 class="text-base font-bold text-white mb-3">當前合約未平倉量 (OI) 分佈圖</h2>
@@ -181,7 +222,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: 倉位與執行單 -->
+    <!-- TAB 5: 倉位與執行單 -->
     <div id="view-execution" class="hidden space-y-4">
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -192,7 +233,7 @@
       </div>
     </div>
 
-    <!-- TAB 5: 手動導入兜底 -->
+    <!-- TAB 6: 手動導入 -->
     <div id="view-import" class="hidden space-y-4">
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-5 max-w-3xl mx-auto">
         <h2 class="text-base font-bold text-white mb-1">手動導入 HKEX 期權數據</h2>
@@ -213,8 +254,6 @@
     };
 
     const DEFAULT_CHAIN = [
-      { strike: 21000, callSettle: 1380, callOI: 420,  putSettle: 145, putOI: 3100 },
-      { strike: 21200, callSettle: 1210, callOI: 550,  putSettle: 190, putOI: 3400 },
       { strike: 21400, callSettle: 1060, callOI: 700,  putSettle: 245, putOI: 3900 },
       { strike: 21600, callSettle: 920,  callOI: 850,  putSettle: 310, putOI: 4600 },
       { strike: 21800, callSettle: 780,  callOI: 1100, putSettle: 390, putOI: 3800 },
@@ -224,10 +263,7 @@
       { strike: 22600, callSettle: 325,  callOI: 2100, putSettle: 840, putOI: 1400 },
       { strike: 22800, callSettle: 235,  callOI: 2450, putSettle: 980, putOI: 1100 },
       { strike: 23000, callSettle: 160,  callOI: 3100, putSettle: 1120, putOI: 850 },
-      { strike: 23200, callSettle: 125,  callOI: 4850, putSettle: 1290, putOI: 620 },
-      { strike: 23400, callSettle: 82,   callOI: 3900, putSettle: 1460, putOI: 450 },
-      { strike: 23600, callSettle: 52,   callOI: 2800, putSettle: 1640, putOI: 310 },
-      { strike: 23800, callSettle: 31,   callOI: 1900, putSettle: 1820, putOI: 200 }
+      { strike: 23200, callSettle: 125,  callOI: 4850, putSettle: 1290, putOI: 620 }
     ];
 
     const STRAT_META = {
@@ -238,6 +274,8 @@
     };
 
     let allContracts = { '2027-01': JSON.parse(JSON.stringify(DEFAULT_CHAIN)) };
+    let uoaData = [];
+    let historyDays = 0;
     let activeMonth = '2027-01';
     let optionChain = allContracts['2027-01'];
     let currentStrategy = 'DEBIT_CALL';
@@ -363,10 +401,7 @@
       runScanner(targetSpreadId);
     }
 
-    function openCompareView() {
-      switchTab('compare');
-      renderCompareView(getParams());
-    }
+    function openCompareView() { switchTab('compare'); renderCompareView(getParams()); }
 
     function runScanner(forceSpreadId = null) {
       const p = getParams();
@@ -402,6 +437,69 @@
       }
       renderOIChart(p.spot);
       renderCompareView(p);
+    }
+
+    function renderUOAView() {
+      const mFilter = document.getElementById('uoaMonthFilter').value;
+      const tFilter = document.getElementById('uoaTypeFilter').value;
+      const minRatio = Number(document.getElementById('uoaMinRatio').value);
+      const minVol = Number(document.getElementById('uoaMinVol').value);
+
+      document.getElementById('uoaDbStatus').textContent = historyDays > 0
+        ? `數據庫已存檔過去 ${historyDays} 個交易日（自動對比歷史平均成交量）`
+        : '未偵測到歷史異動數據，請先到 GitHub Actions 運行一次自動更新';
+
+      const filtered = uoaData.filter(item =>
+        (mFilter === 'ALL' || item.month === mFilter) &&
+        (tFilter === 'ALL' || item.type === tFilter) &&
+        item.ratio >= minRatio &&
+        item.vol >= minVol
+      );
+
+      const topCall = filtered.find(x => x.type === 'Call');
+      const topPut = filtered.find(x => x.type === 'Put');
+      document.getElementById('uoaSummaryCards').innerHTML = `
+        <div class="bg-slate-900 rounded-xl border border-emerald-500/40 p-4">
+          <div class="text-xs text-emerald-300 font-semibold">📈 最強 Call 異動價位</div>
+          <div class="text-2xl font-bold text-white font-mono mt-1">${topCall ? `${topCall.strike} Call (${topCall.ratio}x)` : '暫無符合條件'}</div>
+          <div class="text-xs text-slate-400 mt-1">${topCall ? `${topCall.month} ｜ 成交 ${topCall.vol}張 ｜ ${topCall.actionTag}` : '可嘗試調低倍數或成交張數門檻'}</div>
+        </div>
+        <div class="bg-slate-900 rounded-xl border border-rose-500/40 p-4">
+          <div class="text-xs text-rose-300 font-semibold">📉 最強 Put 異動價位</div>
+          <div class="text-2xl font-bold text-white font-mono mt-1">${topPut ? `${topPut.strike} Put (${topPut.ratio}x)` : '暫無符合條件'}</div>
+          <div class="text-xs text-slate-400 mt-1">${topPut ? `${topPut.month} ｜ 成交 ${topPut.vol}張 ｜ ${topPut.actionTag}` : '可嘗試調低倍數或成交張數門檻'}</div>
+        </div>
+        <div class="bg-slate-900 rounded-xl border border-amber-500/40 p-4">
+          <div class="text-xs text-amber-300 font-semibold">🔥 符合條件異動總數</div>
+          <div class="text-2xl font-bold text-amber-400 font-mono mt-1">${filtered.length} 個合約</div>
+          <div class="text-xs text-slate-400 mt-1">重點留意「真大戶新開倉 + IV↑」價位</div>
+        </div>`;
+
+      const tbody = document.getElementById('uoaTableBody');
+      tbody.innerHTML = '';
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-400">當前篩選條件下未發現異常成交，請調低「異動倍數」或「成交張數」門檻。</td></tr>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const typeColor = item.type === 'Call' ? 'text-emerald-400' : 'text-rose-400';
+        const oiChgStr = item.oiChg > 0 ? `<span class="text-emerald-400">+${item.oiChg}</span>` : (item.oiChg < 0 ? `<span class="text-rose-400">${item.oiChg}</span>` : '<span class="text-slate-500">0</span>');
+        const ivChgStr = item.ivChg > 0 ? `<span class="text-amber-300">+${item.ivChg}%</span>` : (item.ivChg < 0 ? `<span class="text-sky-300">${item.ivChg}%</span>` : '<span class="text-slate-500">0%</span>');
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40';
+        tr.innerHTML = `
+          <td class="py-2.5 px-2 text-slate-300">${item.month}</td>
+          <td class="py-2.5 px-2 font-bold ${typeColor}">${item.strike} ${item.type}</td>
+          <td class="py-2.5 px-2 text-slate-200">${item.settle} 點</td>
+          <td class="py-2.5 px-2 text-white font-bold">${item.vol.toLocaleString()}</td>
+          <td class="py-2.5 px-2 text-slate-400">${item.avgVol}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">${item.ratio}x</span></td>
+          <td class="py-2.5 px-2 text-slate-200">${item.oi.toLocaleString()} (${oiChgStr})</td>
+          <td class="py-2.5 px-2 text-slate-200">${item.iv}% (${ivChgStr})</td>
+          <td class="py-2.5 px-2 font-sans"><span class="text-white font-semibold">${item.actionTag}</span> <span class="text-slate-400 ml-1">${item.ivHint}</span></td>`;
+        tbody.appendChild(tr);
+      });
     }
 
     function renderCompareView(p) {
@@ -515,10 +613,12 @@
     }
 
     function switchTab(tab) {
-      ['scanner', 'compare', 'oi', 'execution', 'import'].forEach(t => {
+      ['scanner', 'compare', 'uoa', 'oi', 'execution', 'import'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-${t}`).className = t === tab ? 'py-3 tab-active whitespace-nowrap' : (t === 'compare' ? 'py-3 text-indigo-400 font-semibold whitespace-nowrap' : 'py-3 text-slate-400 hover:text-white whitespace-nowrap');
+        const cls = t === tab ? 'py-3 tab-active whitespace-nowrap' : (t === 'compare' ? 'py-3 text-indigo-400 font-semibold whitespace-nowrap' : (t === 'uoa' ? 'py-3 text-amber-400 font-semibold whitespace-nowrap' : 'py-3 text-slate-400 hover:text-white whitespace-nowrap'));
+        document.getElementById(`tab-${t}`).className = cls;
       });
+      if (tab === 'uoa') renderUOAView();
     }
 
     function autoCenterSpot(chain) {
@@ -561,11 +661,16 @@
             activeMonth = json.contractMonth && allContracts[json.contractMonth] ? json.contractMonth : keys[keys.length - 1];
             sel.value = activeMonth;
             optionChain = allContracts[activeMonth];
+
+            const uoaSel = document.getElementById('uoaMonthFilter');
+            uoaSel.innerHTML = '<option value="ALL">全部月份 (即月+下月)</option>' + keys.map((k, idx) => `<option value="${k}">${k} ${idx === 0 ? '(即月)' : '(下月)'}</option>`).join('');
           } else if (json.chain && json.chain.length >= 2) {
             activeMonth = json.contractMonth || '2027-01';
             allContracts = { [activeMonth]: json.chain };
             optionChain = json.chain;
           }
+          uoaData = json.uoa || [];
+          historyDays = json.historyDays || 0;
           autoCenterSpot(optionChain);
           document.getElementById('activeMonthTag').textContent = activeMonth;
           document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${activeMonth})`;
@@ -574,6 +679,7 @@
         }
       } catch (e) { console.log('使用模擬預覽數據'); }
       runScanner();
+      renderUOAView();
     }
     initApp();
   </script>
