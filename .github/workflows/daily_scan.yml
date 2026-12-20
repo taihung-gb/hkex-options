@@ -32,5 +32,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "HKEX Auto Bot"
-          git add data/latest.json
+          git add data/data/history/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update HKEX options data" && git push)
