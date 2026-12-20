@@ -118,7 +118,7 @@ def parse_report_html(html_text, fallback_date, targets):
 
     return trade_date, final_contracts
 
-def fetch_and_backfill(target_days=10):
+def fetch_and_backfill(target_days=20):
     """自動回填過去 10 個交易日並存成 data/history/YYYY-MM-DD.json 數據庫"""
     os.makedirs(HISTORY_DIR, exist_ok=True)
     hkt = timezone(timedelta(hours=8))
@@ -127,7 +127,7 @@ def fetch_and_backfill(target_days=10):
 
     found_dates = []
     # 最多向後掃描 22 個日曆日，確保湊夠約 10 個交易日
-    for i in range(0, 22):
+    for i in range(0, 40):
         if len(found_dates) >= target_days:
             break
         dt = now - timedelta(days=i)
