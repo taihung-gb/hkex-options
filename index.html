@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKEX 恒指期權量化策略終端 v3.0</title>
+  <title>HKEX 恒指期權量化策略終端 v3.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -14,18 +14,23 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部狀態欄 -->
+  <!-- 頂部狀態欄（新增：逐日歷史回放日期選擇） -->
   <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
-        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v3.0</span></h1>
+        <h1 class="text-lg font-bold text-white">HKEX 恒指期權策略終端 <span class="text-xs font-normal text-emerald-400">v3.1</span></h1>
         <span id="dataBadge" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">模擬預覽模式</span>
       </div>
-      <div class="flex items-center gap-4 text-xs text-slate-400">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded border border-slate-700">
+          <span class="text-sky-300 font-semibold">📅 查看日期：</span>
+          <select id="historyDateSelect" onchange="switchHistoryDate()" class="bg-transparent text-white font-mono font-bold focus:outline-none cursor-pointer">
+            <option value="LATEST">載入中...</option>
+          </select>
+        </div>
         <span>標的：<strong class="text-white" id="headerContract">大恒指 HSI (HK$50/點)</strong></span>
-        <span>數據日期：<strong class="text-slate-200" id="headerDate">-</strong></span>
-        <a href="https://github.com/taihung-gb/hkex-options/actions/workflows/daily_scan.yml" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">🔄 手動更新數據</a>
+        <a href="https://github.com/taihung-gb/hkex-options/actions/workflows/daily_scan.yml" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700">🔄 手動更新</a>
       </div>
     </div>
   </header>
@@ -154,15 +159,29 @@
       </div>
     </div>
 
-    <!-- TAB 3: 大戶異動雷達 (UOA) -->
+    <!-- TAB 3: 大戶異動雷達 (UOA) + 單一價位 10 日走勢圖 -->
     <div id="view-uoa" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="uoaSummaryCards"></div>
+
+      <!-- 新增：單一價位 10 日異動追蹤圖 -->
+      <div class="bg-slate-900 rounded-xl border border-amber-500/40 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 id="trendChartTitle" class="text-base font-bold text-white">📈 單一價位 10 日大戶追蹤圖（點擊下方表格任意行切換）</h2>
+            <p id="trendChartSub" class="text-xs text-slate-400">柱狀 = 每日成交張數 ｜ 折線 = 未平倉合約 (OI) 累積變化（連續上升代表大戶持續儲貨）</p>
+          </div>
+          <div id="trendChartStats" class="flex flex-wrap gap-3 text-xs font-mono"></div>
+        </div>
+        <div class="h-60">
+          <canvas id="strikeTrendChart"></canvas>
+        </div>
+      </div>
 
       <div class="bg-slate-900 rounded-xl border border-slate-800 p-4">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-base font-bold text-white">🔥 即月 + 下月大戶異常成交監察榜 (UOA)</h2>
-            <p id="uoaDbStatus" class="text-xs text-slate-400">數據庫基準：等待載入歷史交易日數據...</p>
+            <p id="uoaDbStatus" class="text-xs text-slate-400">數據庫基準：載入中...</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <select id="uoaMonthFilter" onchange="renderUOAView()" class="bg-slate-800 text-slate-200 rounded px-2.5 py-1.5 border border-slate-700">
@@ -273,9 +292,13 @@
       CREDIT_CALL: { shortName: '🛡️ 賣方熊市 (Credit Call)', name: '賣方熊市收租 (Credit Call Spread)',desc: '適合睇唔升／牛皮：賣低行權價 Call + 買高行權價 Call（高勝率收期權金）', isCredit: true,  color: '#f59e0b' }
     };
 
+    let latestJson = null;
+    let historyDates = [];
+    let historyCache = {}; // dateStr -> snapshot json
+    let currentViewDate = 'LATEST';
     let allContracts = { '2027-01': JSON.parse(JSON.stringify(DEFAULT_CHAIN)) };
     let uoaData = [];
-    let historyDays = 0;
+    let selectedUoaKey = null;
     let activeMonth = '2027-01';
     let optionChain = allContracts['2027-01'];
     let currentStrategy = 'DEBIT_CALL';
@@ -283,6 +306,7 @@
     let selectedSpread = null;
     let payoffChartInstance = null;
     let oiChartInstance = null;
+    let strikeTrendChartInstance = null;
 
     function normCDF(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
@@ -290,23 +314,19 @@
       let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
       return x > 0 ? 1 - prob : prob;
     }
-
     function probAbove(spot, level, dte = 32, iv = 0.22) {
       const T = dte / 365;
       const d2 = (Math.log(spot / level) - 0.5 * iv * iv * T) / (iv * Math.sqrt(T));
       return Math.max(1, Math.min(99, normCDF(d2) * 100));
     }
-
     function adjustCall(settle, strike, currentSpot) {
       const delta = Math.max(0.05, Math.min(0.95, 0.5 + (baseSpot - strike) / 2000));
       return Math.max(1, Math.round(settle + (currentSpot - baseSpot) * delta));
     }
-
     function adjustPut(settle, strike, currentSpot) {
       const callDelta = Math.max(0.05, Math.min(0.95, 0.5 + (baseSpot - strike) / 2000));
       return Math.max(1, Math.round(settle + (currentSpot - baseSpot) * (callDelta - 1)));
     }
-
     function getParams() {
       const type = document.getElementById('contractType').value;
       return {
@@ -319,6 +339,100 @@
       };
     }
 
+    // 預先載入所有歷史交易日檔案到記憶體快取（令日期回放與 10 日走勢圖秒速切換）
+    async function preloadHistoryFiles(dates) {
+      await Promise.all(dates.map(async d => {
+        if (historyCache[d]) return;
+        try {
+          const r = await fetch(`./data/history/${d}.json?t=${Date.now()}`);
+          if (r.ok) historyCache[d] = await r.json();
+        } catch (e) {}
+      }));
+    }
+
+    // 針對指定日期動態計算當日 UOA（用該日之前的歷史檔案作均量基準）
+    function computeUoaForDate(targetDate) {
+      const snap = historyCache[targetDate];
+      if (!snap || !snap.contracts) return [];
+      const priorDates = historyDates.filter(d => d < targetDate && historyCache[d]);
+      const volHist = {}, prevIv = {};
+      priorDates.forEach((d, idx) => {
+        const isPrev = (idx === priorDates.length - 1);
+        const s = historyCache[d];
+        Object.entries(s.contracts || {}).forEach(([m, chain]) => {
+          chain.forEach(row => {
+            [['C', 'callVol', 'callIV'], ['P', 'putVol', 'putIV']].forEach(([t, vf, ivf]) => {
+              const key = `${m}|${row.strike}|${t}`;
+              (volHist[key] = volHist[key] || []).push(row[vf] || 0);
+              if (isPrev) prevIv[key] = row[ivf] || 0;
+            });
+          });
+        });
+      });
+
+      const list = [];
+      Object.entries(snap.contracts).forEach(([m, chain]) => {
+        chain.forEach(row => {
+          [
+            ['C', 'Call', 'callSettle', 'callVol', 'callOI', 'callOIChg', 'callIV'],
+            ['P', 'Put',  'putSettle',  'putVol',  'putOI',  'putOIChg',  'putIV']
+          ].forEach(([t, tName, sf, vf, oif, oicf, ivf]) => {
+            const vol = row[vf] || 0;
+            if (vol < 50) return;
+            const key = `${m}|${row.strike}|${t}`;
+            const past = volHist[key] || [];
+            const rawAvg = past.length ? (past.reduce((a, b) => a + b, 0) / past.length) : 0;
+            const ratio = Number((vol / Math.max(rawAvg, 10)).toFixed(2));
+            const oiChg = row[oicf] || 0;
+            const iv = row[ivf] || 0;
+            const ivChg = iv - (prevIv[key] !== undefined ? prevIv[key] : iv);
+            const actionTag = oiChg >= 50 ? '🔥 真大戶新開倉' : (oiChg <= -50 ? '📤 大戶平倉離場' : '🔄 即日鮮 / 轉倉');
+            const ivHint = ivChg > 0 ? 'IV↑ 偏向主動買入' : (ivChg < 0 ? 'IV↓ 偏向沽出收租' : 'IV持平');
+            list.push({
+              month: m, strike: row.strike, type: tName, settle: row[sf] || 0,
+              vol, avgVol: Number(rawAvg.toFixed(1)), ratio, oi: row[oif] || 0, oiChg, iv, ivChg, actionTag, ivHint
+            });
+          });
+        });
+      });
+      list.sort((a, b) => (b.ratio - a.ratio) || (b.vol - a.vol));
+      return list.slice(0, 60);
+    }
+
+    async function switchHistoryDate() {
+      const selDate = document.getElementById('historyDateSelect').value;
+      currentViewDate = selDate;
+      const latestDate = historyDates[historyDates.length - 1];
+
+      if (selDate === latestDate && latestJson) {
+        allContracts = latestJson.contracts;
+        uoaData = latestJson.uoa || [];
+        document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${activeMonth})`;
+        document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else {
+        if (!historyCache[selDate]) await preloadHistoryFiles([selDate]);
+        const snap = historyCache[selDate];
+        if (!snap || !snap.contracts) return;
+        allContracts = snap.contracts;
+        uoaData = computeUoaForDate(selDate);
+        document.getElementById('dataBadge').textContent = `📅 歷史回放模式 (${selDate})`;
+        document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      }
+
+      const keys = Object.keys(allContracts).sort();
+      const selM = document.getElementById('contractMonth');
+      selM.innerHTML = keys.map((k, idx) => `<option value="${k}">${k} ${idx === 0 ? '(即月)' : '(下月)'}</option>`).join('');
+      if (!allContracts[activeMonth]) activeMonth = keys[keys.length - 1];
+      selM.value = activeMonth;
+      optionChain = allContracts[activeMonth];
+      selectedSpread = null;
+      selectedUoaKey = null;
+      autoCenterSpot(optionChain);
+      document.getElementById('activeMonthTag').textContent = activeMonth;
+      runScanner();
+      renderUOAView();
+    }
+
     function switchContractMonth() {
       const sel = document.getElementById('contractMonth').value;
       if (!allContracts[sel]) return;
@@ -327,7 +441,6 @@
       selectedSpread = null;
       autoCenterSpot(optionChain);
       document.getElementById('activeMonthTag').textContent = sel;
-      document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${sel})`;
       runScanner();
     }
 
@@ -391,9 +504,7 @@
       currentStrategy = strat;
       selectedSpread = null;
       Object.keys(STRAT_META).forEach(k => {
-        document.getElementById(`btn-${k}`).className = k === strat
-          ? 'px-3 py-1.5 rounded-lg text-xs border strat-btn-active'
-          : 'px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300';
+        document.getElementById(`btn-${k}`).className = k === strat ? 'px-3 py-1.5 rounded-lg text-xs border strat-btn-active' : 'px-3 py-1.5 rounded-lg text-xs border border-slate-700 text-slate-300';
       });
       document.getElementById('strategyDesc').textContent = STRAT_META[strat].desc;
       document.getElementById('scannerTitle').textContent = `最佳 ${STRAT_META[strat].name} 推薦榜`;
@@ -439,15 +550,69 @@
       renderCompareView(p);
     }
 
+    // 畫出單一價位過去 10 日嘅成交量 + OI 追蹤圖
+    function renderStrikeTrendChart(month, strike, type) {
+      selectedUoaKey = `${month}|${strike}|${type}`;
+      document.getElementById('trendChartTitle').textContent = `📈 ${month} ｜ ${strike} ${type} — 過去 ${historyDates.length} 個交易日大戶動向追蹤`;
+
+      const labels = [], vols = [], ois = [], settles = [];
+      const isCall = type === 'Call';
+      historyDates.forEach(d => {
+        const snap = historyCache[d];
+        labels.push(d.slice(5)); // MM-DD
+        if (!snap || !snap.contracts || !snap.contracts[month]) {
+          vols.push(0); ois.push(0); settles.push(0); return;
+        }
+        const row = snap.contracts[month].find(r => r.strike === strike);
+        vols.push(row ? (isCall ? (row.callVol || 0) : (row.putVol || 0)) : 0);
+        ois.push(row ? (isCall ? (row.callOI || 0) : (row.putOI || 0)) : 0);
+        settles.push(row ? (isCall ? (row.callSettle || 0) : (row.putSettle || 0)) : 0);
+      });
+
+      const oiStart = ois[0] || 0, oiEnd = ois[ois.length - 1] || 0;
+      const oiDiff = oiEnd - oiStart;
+      const maxVol = Math.max(...vols, 0);
+      const lastSettle = settles[settles.length - 1] || 0;
+      document.getElementById('trendChartStats').innerHTML = `
+        <span class="px-2 py-1 rounded bg-slate-800 text-amber-300">最高單日成交: ${maxVol.toLocaleString()}張</span>
+        <span class="px-2 py-1 rounded bg-slate-800 ${oiDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">期內 OI 淨變動: ${oiDiff >= 0 ? '+' : ''}${oiDiff.toLocaleString()}張</span>
+        <span class="px-2 py-1 rounded bg-slate-800 text-sky-300">最新結算價: ${lastSettle}點</span>`;
+
+      try {
+        if (typeof Chart === 'undefined') return;
+        if (strikeTrendChartInstance) strikeTrendChartInstance.destroy();
+        strikeTrendChartInstance = new Chart(document.getElementById('strikeTrendChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: '每日成交量 (張)', data: vols, backgroundColor: isCall ? 'rgba(16, 185, 129, 0.55)' : 'rgba(244, 63, 94, 0.55)', yAxisID: 'y', order: 2 },
+              { label: '未平倉合約 OI (張)', data: ois, type: 'line', borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderWidth: 2.5, tension: 0.2, pointRadius: 3, yAxisID: 'y1', order: 1 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+              y: { type: 'linear', position: 'left', title: { display: true, text: '成交量', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+              y1: { type: 'linear', position: 'right', title: { display: true, text: 'OI (未平倉)', color: '#f59e0b' }, ticks: { color: '#f59e0b' }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      } catch (e) { console.error(e); }
+    }
+
     function renderUOAView() {
       const mFilter = document.getElementById('uoaMonthFilter').value;
       const tFilter = document.getElementById('uoaTypeFilter').value;
       const minRatio = Number(document.getElementById('uoaMinRatio').value);
       const minVol = Number(document.getElementById('uoaMinVol').value);
 
-      document.getElementById('uoaDbStatus').textContent = historyDays > 0
-        ? `數據庫已存檔過去 ${historyDays} 個交易日（自動對比歷史平均成交量）`
-        : '未偵測到歷史異動數據，請先到 GitHub Actions 運行一次自動更新';
+      document.getElementById('uoaDbStatus').textContent = historyDates.length > 0
+        ? `數據庫已存檔 ${historyDates.length} 個交易日（${historyDates[0]} 至 ${historyDates[historyDates.length - 1]}）｜ 點擊下方任何一行即時睇 10 日走勢`
+        : '未偵測到歷史異動數據';
 
       const filtered = uoaData.filter(item =>
         (mFilter === 'ALL' || item.month === mFilter) &&
@@ -462,17 +627,17 @@
         <div class="bg-slate-900 rounded-xl border border-emerald-500/40 p-4">
           <div class="text-xs text-emerald-300 font-semibold">📈 最強 Call 異動價位</div>
           <div class="text-2xl font-bold text-white font-mono mt-1">${topCall ? `${topCall.strike} Call (${topCall.ratio}x)` : '暫無符合條件'}</div>
-          <div class="text-xs text-slate-400 mt-1">${topCall ? `${topCall.month} ｜ 成交 ${topCall.vol}張 ｜ ${topCall.actionTag}` : '可嘗試調低倍數或成交張數門檻'}</div>
+          <div class="text-xs text-slate-400 mt-1">${topCall ? `${topCall.month} ｜ 成交 ${topCall.vol}張 ｜ ${topCall.actionTag}` : '可嘗試調低門檻'}</div>
         </div>
         <div class="bg-slate-900 rounded-xl border border-rose-500/40 p-4">
           <div class="text-xs text-rose-300 font-semibold">📉 最強 Put 異動價位</div>
           <div class="text-2xl font-bold text-white font-mono mt-1">${topPut ? `${topPut.strike} Put (${topPut.ratio}x)` : '暫無符合條件'}</div>
-          <div class="text-xs text-slate-400 mt-1">${topPut ? `${topPut.month} ｜ 成交 ${topPut.vol}張 ｜ ${topPut.actionTag}` : '可嘗試調低倍數或成交張數門檻'}</div>
+          <div class="text-xs text-slate-400 mt-1">${topPut ? `${topPut.month} ｜ 成交 ${topPut.vol}張 ｜ ${topPut.actionTag}` : '可嘗試調低門檻'}</div>
         </div>
         <div class="bg-slate-900 rounded-xl border border-amber-500/40 p-4">
           <div class="text-xs text-amber-300 font-semibold">🔥 符合條件異動總數</div>
           <div class="text-2xl font-bold text-amber-400 font-mono mt-1">${filtered.length} 個合約</div>
-          <div class="text-xs text-slate-400 mt-1">重點留意「真大戶新開倉 + IV↑」價位</div>
+          <div class="text-xs text-slate-400 mt-1">點擊下方任一合約查看 10 日儲貨走勢</div>
         </div>`;
 
       const tbody = document.getElementById('uoaTableBody');
@@ -482,12 +647,20 @@
         return;
       }
 
+      if (!selectedUoaKey || !filtered.find(x => `${x.month}|${x.strike}|${x.type}` === selectedUoaKey)) {
+        const first = filtered[0];
+        renderStrikeTrendChart(first.month, first.strike, first.type);
+      }
+
       filtered.forEach(item => {
+        const key = `${item.month}|${item.strike}|${item.type}`;
+        const isSel = key === selectedUoaKey;
         const typeColor = item.type === 'Call' ? 'text-emerald-400' : 'text-rose-400';
         const oiChgStr = item.oiChg > 0 ? `<span class="text-emerald-400">+${item.oiChg}</span>` : (item.oiChg < 0 ? `<span class="text-rose-400">${item.oiChg}</span>` : '<span class="text-slate-500">0</span>');
         const ivChgStr = item.ivChg > 0 ? `<span class="text-amber-300">+${item.ivChg}%</span>` : (item.ivChg < 0 ? `<span class="text-sky-300">${item.ivChg}%</span>` : '<span class="text-slate-500">0%</span>');
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/40';
+        tr.className = `cursor-pointer transition-colors ${isSel ? 'bg-amber-500/15' : 'hover:bg-slate-800/50'}`;
+        tr.onclick = () => { renderStrikeTrendChart(item.month, item.strike, item.type); renderUOAView(); };
         tr.innerHTML = `
           <td class="py-2.5 px-2 text-slate-300">${item.month}</td>
           <td class="py-2.5 px-2 font-bold ${typeColor}">${item.strike} ${item.type}</td>
@@ -653,6 +826,19 @@
         const res = await fetch('./data/latest.json?t=' + Date.now());
         if (res.ok) {
           const json = await res.json();
+          latestJson = json;
+          historyDates = (json.historyDates || []).sort();
+
+          // 填充頂部「查看日期」下拉掣（最新日期排最頂）
+          const dateSel = document.getElementById('historyDateSelect');
+          if (historyDates.length > 0) {
+            const rev = [...historyDates].reverse();
+            dateSel.innerHTML = rev.map((d, i) => `<option value="${d}">${d}${i === 0 ? ' (最新)' : ''}</option>`).join('');
+            currentViewDate = rev[0];
+          } else {
+            dateSel.innerHTML = `<option value="LATEST">${json.tradeDate || '最新'}</option>`;
+          }
+
           if (json.contracts && Object.keys(json.contracts).length > 0) {
             allContracts = json.contracts;
             const keys = Object.keys(allContracts).sort();
@@ -664,18 +850,17 @@
 
             const uoaSel = document.getElementById('uoaMonthFilter');
             uoaSel.innerHTML = '<option value="ALL">全部月份 (即月+下月)</option>' + keys.map((k, idx) => `<option value="${k}">${k} ${idx === 0 ? '(即月)' : '(下月)'}</option>`).join('');
-          } else if (json.chain && json.chain.length >= 2) {
-            activeMonth = json.contractMonth || '2027-01';
-            allContracts = { [activeMonth]: json.chain };
-            optionChain = json.chain;
           }
           uoaData = json.uoa || [];
-          historyDays = json.historyDays || 0;
           autoCenterSpot(optionChain);
           document.getElementById('activeMonthTag').textContent = activeMonth;
           document.getElementById('dataBadge').textContent = `HKEX 實盤自動更新 (${activeMonth})`;
           document.getElementById('dataBadge').className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-          document.getElementById('headerDate').textContent = json.tradeDate;
+
+          // 背景靜默預載 10 日歷史檔，載入完成後自動畫出走勢圖
+          if (historyDates.length > 0) {
+            await preloadHistoryFiles(historyDates);
+          }
         }
       } catch (e) { console.log('使用模擬預覽數據'); }
       runScanner();
