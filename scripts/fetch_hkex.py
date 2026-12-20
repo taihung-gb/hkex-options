@@ -249,7 +249,7 @@ def compute_uoa(latest_snap, history_snaps):
     return anomalies[:60]
 
 def main():
-    dates = fetch_and_backfill(target_days=10)
+    dates = fetch_and_backfill(target_days=20)
     latest_date = dates[-1]
     history_dates = dates[:-1]
 
