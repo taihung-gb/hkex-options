@@ -1,7 +1,7 @@
 {
   "tradeDate": "2026-12-18",
   "contractMonth": "2027-01",
-  "updatedAtHKT": "2026-12-20 03:38 HKT",
+  "updatedAtHKT": "2026-12-20 11:51 HKT",
   "chain": [
     {
       "strike": 15000,
@@ -703,5 +703,1803 @@
       "putSettle": 7714,
       "putOI": 0
     }
-  ]
+  ],
+  "contracts": {
+    "2026-12": [
+      {
+        "strike": 10000,
+        "callSettle": 12049,
+        "callOI": 4,
+        "putSettle": 1,
+        "putOI": 68
+      },
+      {
+        "strike": 10100,
+        "callSettle": 11949,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 2
+      },
+      {
+        "strike": 10200,
+        "callSettle": 11849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 10300,
+        "callSettle": 11749,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 5
+      },
+      {
+        "strike": 10400,
+        "callSettle": 11649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 13
+      },
+      {
+        "strike": 10500,
+        "callSettle": 11549,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 9
+      },
+      {
+        "strike": 10600,
+        "callSettle": 11449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 3
+      },
+      {
+        "strike": 10700,
+        "callSettle": 11349,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 6
+      },
+      {
+        "strike": 10800,
+        "callSettle": 11249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 11
+      },
+      {
+        "strike": 10900,
+        "callSettle": 11149,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 3
+      },
+      {
+        "strike": 11000,
+        "callSettle": 11049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 17
+      },
+      {
+        "strike": 11100,
+        "callSettle": 10949,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 11200,
+        "callSettle": 10849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 11300,
+        "callSettle": 10749,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 2
+      },
+      {
+        "strike": 11400,
+        "callSettle": 10649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 11500,
+        "callSettle": 10549,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 11600,
+        "callSettle": 10449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 24
+      },
+      {
+        "strike": 11800,
+        "callSettle": 10249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 12000,
+        "callSettle": 10049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 2
+      },
+      {
+        "strike": 12200,
+        "callSettle": 9849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 12400,
+        "callSettle": 9649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 12600,
+        "callSettle": 9449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 3
+      },
+      {
+        "strike": 12800,
+        "callSettle": 9249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 22
+      },
+      {
+        "strike": 13000,
+        "callSettle": 9049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 41
+      },
+      {
+        "strike": 13200,
+        "callSettle": 8849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 39
+      },
+      {
+        "strike": 13400,
+        "callSettle": 8649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 48
+      },
+      {
+        "strike": 13600,
+        "callSettle": 8449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 62
+      },
+      {
+        "strike": 13800,
+        "callSettle": 8249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 38
+      },
+      {
+        "strike": 14000,
+        "callSettle": 8049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 146
+      },
+      {
+        "strike": 14200,
+        "callSettle": 7849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 23
+      },
+      {
+        "strike": 14400,
+        "callSettle": 7649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 81
+      },
+      {
+        "strike": 14600,
+        "callSettle": 7449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 42
+      },
+      {
+        "strike": 14800,
+        "callSettle": 7249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 25
+      },
+      {
+        "strike": 15000,
+        "callSettle": 7049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 487
+      },
+      {
+        "strike": 15200,
+        "callSettle": 6849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 248
+      },
+      {
+        "strike": 15400,
+        "callSettle": 6649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 54
+      },
+      {
+        "strike": 15600,
+        "callSettle": 6449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 75
+      },
+      {
+        "strike": 15800,
+        "callSettle": 6249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 165
+      },
+      {
+        "strike": 16000,
+        "callSettle": 6049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 793
+      },
+      {
+        "strike": 16200,
+        "callSettle": 5849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 307
+      },
+      {
+        "strike": 16400,
+        "callSettle": 5649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 780
+      },
+      {
+        "strike": 16600,
+        "callSettle": 5449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 318
+      },
+      {
+        "strike": 16800,
+        "callSettle": 5249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 395
+      },
+      {
+        "strike": 17000,
+        "callSettle": 5049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 2586
+      },
+      {
+        "strike": 17200,
+        "callSettle": 4849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 347
+      },
+      {
+        "strike": 17400,
+        "callSettle": 4649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 412
+      },
+      {
+        "strike": 17600,
+        "callSettle": 4449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 544
+      },
+      {
+        "strike": 17700,
+        "callSettle": 4349,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 98
+      },
+      {
+        "strike": 17800,
+        "callSettle": 4249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 160
+      },
+      {
+        "strike": 17900,
+        "callSettle": 4149,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 110
+      },
+      {
+        "strike": 18000,
+        "callSettle": 4049,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 1194
+      },
+      {
+        "strike": 18100,
+        "callSettle": 3949,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 218
+      },
+      {
+        "strike": 18200,
+        "callSettle": 3849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 283
+      },
+      {
+        "strike": 18300,
+        "callSettle": 3749,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 485
+      },
+      {
+        "strike": 18400,
+        "callSettle": 3649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 478
+      },
+      {
+        "strike": 18500,
+        "callSettle": 3549,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 307
+      },
+      {
+        "strike": 18600,
+        "callSettle": 3449,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 341
+      },
+      {
+        "strike": 18700,
+        "callSettle": 3349,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 206
+      },
+      {
+        "strike": 18800,
+        "callSettle": 3249,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 375
+      },
+      {
+        "strike": 18900,
+        "callSettle": 3149,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 256
+      },
+      {
+        "strike": 19000,
+        "callSettle": 3049,
+        "callOI": 4,
+        "putSettle": 1,
+        "putOI": 431
+      },
+      {
+        "strike": 19100,
+        "callSettle": 2949,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 204
+      },
+      {
+        "strike": 19200,
+        "callSettle": 2849,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 257
+      },
+      {
+        "strike": 19300,
+        "callSettle": 2749,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 321
+      },
+      {
+        "strike": 19400,
+        "callSettle": 2649,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 233
+      },
+      {
+        "strike": 19500,
+        "callSettle": 2549,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 259
+      },
+      {
+        "strike": 19600,
+        "callSettle": 2450,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 1195
+      },
+      {
+        "strike": 19700,
+        "callSettle": 2350,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 818
+      },
+      {
+        "strike": 19800,
+        "callSettle": 2240,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 417
+      },
+      {
+        "strike": 19900,
+        "callSettle": 2152,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 1035
+      },
+      {
+        "strike": 20000,
+        "callSettle": 2054,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 3503
+      },
+      {
+        "strike": 20200,
+        "callSettle": 1852,
+        "callOI": 1,
+        "putSettle": 3,
+        "putOI": 1800
+      },
+      {
+        "strike": 20400,
+        "callSettle": 1627,
+        "callOI": 0,
+        "putSettle": 5,
+        "putOI": 898
+      },
+      {
+        "strike": 20600,
+        "callSettle": 1461,
+        "callOI": 0,
+        "putSettle": 8,
+        "putOI": 1309
+      },
+      {
+        "strike": 20800,
+        "callSettle": 1261,
+        "callOI": 1,
+        "putSettle": 12,
+        "putOI": 1050
+      },
+      {
+        "strike": 21000,
+        "callSettle": 1067,
+        "callOI": 17,
+        "putSettle": 19,
+        "putOI": 1263
+      },
+      {
+        "strike": 21200,
+        "callSettle": 876,
+        "callOI": 61,
+        "putSettle": 29,
+        "putOI": 1608
+      },
+      {
+        "strike": 21400,
+        "callSettle": 694,
+        "callOI": 34,
+        "putSettle": 46,
+        "putOI": 1066
+      },
+      {
+        "strike": 21600,
+        "callSettle": 522,
+        "callOI": 272,
+        "putSettle": 74,
+        "putOI": 1204
+      },
+      {
+        "strike": 21800,
+        "callSettle": 368,
+        "callOI": 221,
+        "putSettle": 121,
+        "putOI": 846
+      },
+      {
+        "strike": 22000,
+        "callSettle": 240,
+        "callOI": 3246,
+        "putSettle": 191,
+        "putOI": 836
+      },
+      {
+        "strike": 22200,
+        "callSettle": 144,
+        "callOI": 646,
+        "putSettle": 295,
+        "putOI": 709
+      },
+      {
+        "strike": 22400,
+        "callSettle": 79,
+        "callOI": 1837,
+        "putSettle": 433,
+        "putOI": 426
+      },
+      {
+        "strike": 22600,
+        "callSettle": 43,
+        "callOI": 2114,
+        "putSettle": 595,
+        "putOI": 2673
+      },
+      {
+        "strike": 22800,
+        "callSettle": 24,
+        "callOI": 676,
+        "putSettle": 770,
+        "putOI": 1502
+      },
+      {
+        "strike": 23000,
+        "callSettle": 13,
+        "callOI": 1658,
+        "putSettle": 966,
+        "putOI": 2043
+      },
+      {
+        "strike": 23200,
+        "callSettle": 8,
+        "callOI": 631,
+        "putSettle": 1155,
+        "putOI": 130
+      },
+      {
+        "strike": 23400,
+        "callSettle": 5,
+        "callOI": 748,
+        "putSettle": 1340,
+        "putOI": 225
+      },
+      {
+        "strike": 23600,
+        "callSettle": 3,
+        "callOI": 446,
+        "putSettle": 1562,
+        "putOI": 201
+      },
+      {
+        "strike": 23800,
+        "callSettle": 2,
+        "callOI": 1028,
+        "putSettle": 1757,
+        "putOI": 198
+      },
+      {
+        "strike": 24000,
+        "callSettle": 1,
+        "callOI": 1304,
+        "putSettle": 1965,
+        "putOI": 922
+      },
+      {
+        "strike": 24200,
+        "callSettle": 1,
+        "callOI": 450,
+        "putSettle": 2160,
+        "putOI": 80
+      },
+      {
+        "strike": 24400,
+        "callSettle": 1,
+        "callOI": 524,
+        "putSettle": 2354,
+        "putOI": 242
+      },
+      {
+        "strike": 24600,
+        "callSettle": 1,
+        "callOI": 2380,
+        "putSettle": 2571,
+        "putOI": 433
+      },
+      {
+        "strike": 24800,
+        "callSettle": 1,
+        "callOI": 600,
+        "putSettle": 2771,
+        "putOI": 175
+      },
+      {
+        "strike": 25000,
+        "callSettle": 1,
+        "callOI": 3178,
+        "putSettle": 2966,
+        "putOI": 380
+      },
+      {
+        "strike": 25200,
+        "callSettle": 1,
+        "callOI": 559,
+        "putSettle": 3152,
+        "putOI": 16
+      },
+      {
+        "strike": 25400,
+        "callSettle": 1,
+        "callOI": 1836,
+        "putSettle": 3352,
+        "putOI": 780
+      },
+      {
+        "strike": 25600,
+        "callSettle": 1,
+        "callOI": 447,
+        "putSettle": 3552,
+        "putOI": 88
+      },
+      {
+        "strike": 25800,
+        "callSettle": 1,
+        "callOI": 311,
+        "putSettle": 3752,
+        "putOI": 63
+      },
+      {
+        "strike": 26000,
+        "callSettle": 1,
+        "callOI": 1691,
+        "putSettle": 3952,
+        "putOI": 557
+      },
+      {
+        "strike": 26200,
+        "callSettle": 1,
+        "callOI": 336,
+        "putSettle": 4152,
+        "putOI": 42
+      },
+      {
+        "strike": 26400,
+        "callSettle": 1,
+        "callOI": 498,
+        "putSettle": 4352,
+        "putOI": 11
+      },
+      {
+        "strike": 26600,
+        "callSettle": 1,
+        "callOI": 258,
+        "putSettle": 4552,
+        "putOI": 5
+      },
+      {
+        "strike": 26800,
+        "callSettle": 1,
+        "callOI": 180,
+        "putSettle": 4752,
+        "putOI": 4
+      },
+      {
+        "strike": 27000,
+        "callSettle": 1,
+        "callOI": 1739,
+        "putSettle": 4952,
+        "putOI": 138
+      },
+      {
+        "strike": 27200,
+        "callSettle": 1,
+        "callOI": 141,
+        "putSettle": 5152,
+        "putOI": 0
+      },
+      {
+        "strike": 27400,
+        "callSettle": 1,
+        "callOI": 119,
+        "putSettle": 5352,
+        "putOI": 7
+      },
+      {
+        "strike": 27600,
+        "callSettle": 1,
+        "callOI": 227,
+        "putSettle": 5552,
+        "putOI": 3
+      },
+      {
+        "strike": 27800,
+        "callSettle": 1,
+        "callOI": 206,
+        "putSettle": 5752,
+        "putOI": 0
+      },
+      {
+        "strike": 28000,
+        "callSettle": 1,
+        "callOI": 810,
+        "putSettle": 5952,
+        "putOI": 103
+      },
+      {
+        "strike": 28200,
+        "callSettle": 1,
+        "callOI": 135,
+        "putSettle": 6152,
+        "putOI": 0
+      },
+      {
+        "strike": 28400,
+        "callSettle": 1,
+        "callOI": 177,
+        "putSettle": 6352,
+        "putOI": 0
+      },
+      {
+        "strike": 28600,
+        "callSettle": 1,
+        "callOI": 93,
+        "putSettle": 6552,
+        "putOI": 1
+      },
+      {
+        "strike": 28800,
+        "callSettle": 1,
+        "callOI": 166,
+        "putSettle": 6752,
+        "putOI": 0
+      },
+      {
+        "strike": 29000,
+        "callSettle": 1,
+        "callOI": 2009,
+        "putSettle": 6952,
+        "putOI": 1
+      },
+      {
+        "strike": 29200,
+        "callSettle": 1,
+        "callOI": 86,
+        "putSettle": 7152,
+        "putOI": 0
+      },
+      {
+        "strike": 29400,
+        "callSettle": 1,
+        "callOI": 167,
+        "putSettle": 7352,
+        "putOI": 0
+      },
+      {
+        "strike": 29600,
+        "callSettle": 1,
+        "callOI": 25,
+        "putSettle": 7552,
+        "putOI": 0
+      },
+      {
+        "strike": 29800,
+        "callSettle": 1,
+        "callOI": 70,
+        "putSettle": 7752,
+        "putOI": 0
+      },
+      {
+        "strike": 30000,
+        "callSettle": 1,
+        "callOI": 1330,
+        "putSettle": 7952,
+        "putOI": 7
+      },
+      {
+        "strike": 30200,
+        "callSettle": 1,
+        "callOI": 451,
+        "putSettle": 8152,
+        "putOI": 0
+      },
+      {
+        "strike": 30400,
+        "callSettle": 1,
+        "callOI": 16,
+        "putSettle": 8352,
+        "putOI": 0
+      },
+      {
+        "strike": 30600,
+        "callSettle": 1,
+        "callOI": 213,
+        "putSettle": 8552,
+        "putOI": 0
+      },
+      {
+        "strike": 30800,
+        "callSettle": 1,
+        "callOI": 95,
+        "putSettle": 8752,
+        "putOI": 0
+      },
+      {
+        "strike": 31000,
+        "callSettle": 1,
+        "callOI": 550,
+        "putSettle": 8952,
+        "putOI": 0
+      },
+      {
+        "strike": 31200,
+        "callSettle": 1,
+        "callOI": 66,
+        "putSettle": 9152,
+        "putOI": 0
+      },
+      {
+        "strike": 31400,
+        "callSettle": 1,
+        "callOI": 36,
+        "putSettle": 9352,
+        "putOI": 0
+      },
+      {
+        "strike": 31600,
+        "callSettle": 1,
+        "callOI": 20,
+        "putSettle": 9552,
+        "putOI": 0
+      },
+      {
+        "strike": 31800,
+        "callSettle": 1,
+        "callOI": 25,
+        "putSettle": 9752,
+        "putOI": 1
+      },
+      {
+        "strike": 32000,
+        "callSettle": 1,
+        "callOI": 248,
+        "putSettle": 9952,
+        "putOI": 3
+      },
+      {
+        "strike": 32200,
+        "callSettle": 1,
+        "callOI": 35,
+        "putSettle": 10152,
+        "putOI": 0
+      },
+      {
+        "strike": 32400,
+        "callSettle": 1,
+        "callOI": 46,
+        "putSettle": 10352,
+        "putOI": 0
+      },
+      {
+        "strike": 32600,
+        "callSettle": 1,
+        "callOI": 11,
+        "putSettle": 10552,
+        "putOI": 0
+      },
+      {
+        "strike": 32800,
+        "callSettle": 1,
+        "callOI": 6,
+        "putSettle": 10752,
+        "putOI": 0
+      },
+      {
+        "strike": 33000,
+        "callSettle": 1,
+        "callOI": 29,
+        "putSettle": 10952,
+        "putOI": 0
+      },
+      {
+        "strike": 33200,
+        "callSettle": 1,
+        "callOI": 25,
+        "putSettle": 11152,
+        "putOI": 0
+      },
+      {
+        "strike": 33400,
+        "callSettle": 1,
+        "callOI": 17,
+        "putSettle": 11352,
+        "putOI": 0
+      },
+      {
+        "strike": 33600,
+        "callSettle": 1,
+        "callOI": 20,
+        "putSettle": 11552,
+        "putOI": 0
+      },
+      {
+        "strike": 33800,
+        "callSettle": 1,
+        "callOI": 14,
+        "putSettle": 11752,
+        "putOI": 0
+      },
+      {
+        "strike": 34000,
+        "callSettle": 1,
+        "callOI": 113,
+        "putSettle": 11952,
+        "putOI": 0
+      },
+      {
+        "strike": 34400,
+        "callSettle": 1,
+        "callOI": 33,
+        "putSettle": 12352,
+        "putOI": 0
+      },
+      {
+        "strike": 34800,
+        "callSettle": 1,
+        "callOI": 221,
+        "putSettle": 12752,
+        "putOI": 0
+      },
+      {
+        "strike": 35200,
+        "callSettle": 1,
+        "callOI": 50,
+        "putSettle": 13152,
+        "putOI": 0
+      },
+      {
+        "strike": 35600,
+        "callSettle": 1,
+        "callOI": 116,
+        "putSettle": 13552,
+        "putOI": 2
+      },
+      {
+        "strike": 36000,
+        "callSettle": 1,
+        "callOI": 69,
+        "putSettle": 13952,
+        "putOI": 0
+      },
+      {
+        "strike": 36400,
+        "callSettle": 1,
+        "callOI": 33,
+        "putSettle": 14352,
+        "putOI": 0
+      },
+      {
+        "strike": 36800,
+        "callSettle": 1,
+        "callOI": 18,
+        "putSettle": 14752,
+        "putOI": 0
+      },
+      {
+        "strike": 37200,
+        "callSettle": 1,
+        "callOI": 3,
+        "putSettle": 15152,
+        "putOI": 0
+      },
+      {
+        "strike": 37600,
+        "callSettle": 1,
+        "callOI": 3,
+        "putSettle": 15552,
+        "putOI": 0
+      },
+      {
+        "strike": 38000,
+        "callSettle": 1,
+        "callOI": 30,
+        "putSettle": 15952,
+        "putOI": 0
+      },
+      {
+        "strike": 38400,
+        "callSettle": 1,
+        "callOI": 25,
+        "putSettle": 16352,
+        "putOI": 0
+      },
+      {
+        "strike": 38800,
+        "callSettle": 1,
+        "callOI": 3,
+        "putSettle": 16752,
+        "putOI": 0
+      },
+      {
+        "strike": 39200,
+        "callSettle": 1,
+        "callOI": 7,
+        "putSettle": 17152,
+        "putOI": 0
+      },
+      {
+        "strike": 39600,
+        "callSettle": 1,
+        "callOI": 15,
+        "putSettle": 17552,
+        "putOI": 0
+      },
+      {
+        "strike": 40000,
+        "callSettle": 1,
+        "callOI": 168,
+        "putSettle": 17952,
+        "putOI": 0
+      }
+    ],
+    "2027-01": [
+      {
+        "strike": 15000,
+        "callSettle": 7087,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 153
+      },
+      {
+        "strike": 15100,
+        "callSettle": 6987,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 15
+      },
+      {
+        "strike": 15200,
+        "callSettle": 6887,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 16
+      },
+      {
+        "strike": 15300,
+        "callSettle": 6787,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 12
+      },
+      {
+        "strike": 15400,
+        "callSettle": 6687,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 0
+      },
+      {
+        "strike": 15500,
+        "callSettle": 6587,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 17
+      },
+      {
+        "strike": 15600,
+        "callSettle": 6487,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 14
+      },
+      {
+        "strike": 15700,
+        "callSettle": 6387,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 17
+      },
+      {
+        "strike": 15800,
+        "callSettle": 6288,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 25
+      },
+      {
+        "strike": 15900,
+        "callSettle": 6188,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 11
+      },
+      {
+        "strike": 16000,
+        "callSettle": 6088,
+        "callOI": 0,
+        "putSettle": 1,
+        "putOI": 162
+      },
+      {
+        "strike": 16100,
+        "callSettle": 5988,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 17
+      },
+      {
+        "strike": 16200,
+        "callSettle": 5888,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 28
+      },
+      {
+        "strike": 16300,
+        "callSettle": 5788,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 40
+      },
+      {
+        "strike": 16400,
+        "callSettle": 5688,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 31
+      },
+      {
+        "strike": 16500,
+        "callSettle": 5589,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 22
+      },
+      {
+        "strike": 16600,
+        "callSettle": 5489,
+        "callOI": 0,
+        "putSettle": 2,
+        "putOI": 102
+      },
+      {
+        "strike": 16700,
+        "callSettle": 5389,
+        "callOI": 0,
+        "putSettle": 3,
+        "putOI": 18
+      },
+      {
+        "strike": 16800,
+        "callSettle": 5289,
+        "callOI": 0,
+        "putSettle": 3,
+        "putOI": 53
+      },
+      {
+        "strike": 16900,
+        "callSettle": 5190,
+        "callOI": 0,
+        "putSettle": 3,
+        "putOI": 42
+      },
+      {
+        "strike": 17000,
+        "callSettle": 5090,
+        "callOI": 0,
+        "putSettle": 4,
+        "putOI": 100
+      },
+      {
+        "strike": 17100,
+        "callSettle": 4990,
+        "callOI": 0,
+        "putSettle": 4,
+        "putOI": 20
+      },
+      {
+        "strike": 17200,
+        "callSettle": 4891,
+        "callOI": 0,
+        "putSettle": 4,
+        "putOI": 65
+      },
+      {
+        "strike": 17300,
+        "callSettle": 4791,
+        "callOI": 0,
+        "putSettle": 5,
+        "putOI": 72
+      },
+      {
+        "strike": 17400,
+        "callSettle": 4692,
+        "callOI": 0,
+        "putSettle": 5,
+        "putOI": 155
+      },
+      {
+        "strike": 17500,
+        "callSettle": 4592,
+        "callOI": 0,
+        "putSettle": 6,
+        "putOI": 70
+      },
+      {
+        "strike": 17600,
+        "callSettle": 4493,
+        "callOI": 0,
+        "putSettle": 6,
+        "putOI": 39
+      },
+      {
+        "strike": 17700,
+        "callSettle": 4393,
+        "callOI": 0,
+        "putSettle": 7,
+        "putOI": 95
+      },
+      {
+        "strike": 17800,
+        "callSettle": 4294,
+        "callOI": 0,
+        "putSettle": 7,
+        "putOI": 69
+      },
+      {
+        "strike": 17900,
+        "callSettle": 4194,
+        "callOI": 0,
+        "putSettle": 8,
+        "putOI": 32
+      },
+      {
+        "strike": 18000,
+        "callSettle": 4095,
+        "callOI": 0,
+        "putSettle": 9,
+        "putOI": 80
+      },
+      {
+        "strike": 18100,
+        "callSettle": 3996,
+        "callOI": 0,
+        "putSettle": 10,
+        "putOI": 10
+      },
+      {
+        "strike": 18200,
+        "callSettle": 3897,
+        "callOI": 0,
+        "putSettle": 11,
+        "putOI": 168
+      },
+      {
+        "strike": 18300,
+        "callSettle": 3798,
+        "callOI": 0,
+        "putSettle": 12,
+        "putOI": 16
+      },
+      {
+        "strike": 18400,
+        "callSettle": 3699,
+        "callOI": 14,
+        "putSettle": 13,
+        "putOI": 20
+      },
+      {
+        "strike": 18500,
+        "callSettle": 3600,
+        "callOI": 0,
+        "putSettle": 14,
+        "putOI": 89
+      },
+      {
+        "strike": 18600,
+        "callSettle": 3502,
+        "callOI": 0,
+        "putSettle": 15,
+        "putOI": 87
+      },
+      {
+        "strike": 18700,
+        "callSettle": 3403,
+        "callOI": 0,
+        "putSettle": 17,
+        "putOI": 98
+      },
+      {
+        "strike": 18800,
+        "callSettle": 3305,
+        "callOI": 0,
+        "putSettle": 18,
+        "putOI": 54
+      },
+      {
+        "strike": 18900,
+        "callSettle": 3206,
+        "callOI": 0,
+        "putSettle": 20,
+        "putOI": 98
+      },
+      {
+        "strike": 19000,
+        "callSettle": 3108,
+        "callOI": 0,
+        "putSettle": 22,
+        "putOI": 166
+      },
+      {
+        "strike": 19100,
+        "callSettle": 3010,
+        "callOI": 0,
+        "putSettle": 24,
+        "putOI": 88
+      },
+      {
+        "strike": 19200,
+        "callSettle": 2913,
+        "callOI": 0,
+        "putSettle": 26,
+        "putOI": 75
+      },
+      {
+        "strike": 19300,
+        "callSettle": 2815,
+        "callOI": 0,
+        "putSettle": 29,
+        "putOI": 59
+      },
+      {
+        "strike": 19400,
+        "callSettle": 2718,
+        "callOI": 0,
+        "putSettle": 32,
+        "putOI": 35
+      },
+      {
+        "strike": 19500,
+        "callSettle": 2621,
+        "callOI": 0,
+        "putSettle": 35,
+        "putOI": 83
+      },
+      {
+        "strike": 19600,
+        "callSettle": 2525,
+        "callOI": 0,
+        "putSettle": 39,
+        "putOI": 59
+      },
+      {
+        "strike": 19700,
+        "callSettle": 2429,
+        "callOI": 0,
+        "putSettle": 42,
+        "putOI": 79
+      },
+      {
+        "strike": 19800,
+        "callSettle": 2333,
+        "callOI": 0,
+        "putSettle": 46,
+        "putOI": 99
+      },
+      {
+        "strike": 19900,
+        "callSettle": 2238,
+        "callOI": 0,
+        "putSettle": 50,
+        "putOI": 188
+      },
+      {
+        "strike": 20000,
+        "callSettle": 2143,
+        "callOI": 0,
+        "putSettle": 56,
+        "putOI": 480
+      },
+      {
+        "strike": 20200,
+        "callSettle": 1955,
+        "callOI": 0,
+        "putSettle": 69,
+        "putOI": 159
+      },
+      {
+        "strike": 20400,
+        "callSettle": 1770,
+        "callOI": 2,
+        "putSettle": 84,
+        "putOI": 184
+      },
+      {
+        "strike": 20600,
+        "callSettle": 1589,
+        "callOI": 0,
+        "putSettle": 103,
+        "putOI": 501
+      },
+      {
+        "strike": 20800,
+        "callSettle": 1413,
+        "callOI": 2,
+        "putSettle": 126,
+        "putOI": 148
+      },
+      {
+        "strike": 21000,
+        "callSettle": 1249,
+        "callOI": 0,
+        "putSettle": 153,
+        "putOI": 144
+      },
+      {
+        "strike": 21200,
+        "callSettle": 1085,
+        "callOI": 0,
+        "putSettle": 195,
+        "putOI": 682
+      },
+      {
+        "strike": 21400,
+        "callSettle": 933,
+        "callOI": 2,
+        "putSettle": 238,
+        "putOI": 135
+      },
+      {
+        "strike": 21600,
+        "callSettle": 791,
+        "callOI": 5,
+        "putSettle": 297,
+        "putOI": 341
+      },
+      {
+        "strike": 21800,
+        "callSettle": 652,
+        "callOI": 37,
+        "putSettle": 366,
+        "putOI": 267
+      },
+      {
+        "strike": 22000,
+        "callSettle": 535,
+        "callOI": 108,
+        "putSettle": 447,
+        "putOI": 660
+      },
+      {
+        "strike": 22200,
+        "callSettle": 434,
+        "callOI": 120,
+        "putSettle": 550,
+        "putOI": 162
+      },
+      {
+        "strike": 22400,
+        "callSettle": 343,
+        "callOI": 305,
+        "putSettle": 657,
+        "putOI": 772
+      },
+      {
+        "strike": 22600,
+        "callSettle": 268,
+        "callOI": 140,
+        "putSettle": 782,
+        "putOI": 233
+      },
+      {
+        "strike": 22800,
+        "callSettle": 210,
+        "callOI": 431,
+        "putSettle": 923,
+        "putOI": 44
+      },
+      {
+        "strike": 23000,
+        "callSettle": 160,
+        "callOI": 544,
+        "putSettle": 1072,
+        "putOI": 388
+      },
+      {
+        "strike": 23200,
+        "callSettle": 125,
+        "callOI": 137,
+        "putSettle": 1239,
+        "putOI": 106
+      },
+      {
+        "strike": 23400,
+        "callSettle": 94,
+        "callOI": 121,
+        "putSettle": 1410,
+        "putOI": 126
+      },
+      {
+        "strike": 23600,
+        "callSettle": 73,
+        "callOI": 281,
+        "putSettle": 1587,
+        "putOI": 60
+      },
+      {
+        "strike": 23800,
+        "callSettle": 57,
+        "callOI": 128,
+        "putSettle": 1770,
+        "putOI": 58
+      },
+      {
+        "strike": 24000,
+        "callSettle": 43,
+        "callOI": 711,
+        "putSettle": 1957,
+        "putOI": 75
+      },
+      {
+        "strike": 24200,
+        "callSettle": 33,
+        "callOI": 257,
+        "putSettle": 2147,
+        "putOI": 116
+      },
+      {
+        "strike": 24400,
+        "callSettle": 26,
+        "callOI": 150,
+        "putSettle": 2340,
+        "putOI": 18
+      },
+      {
+        "strike": 24600,
+        "callSettle": 21,
+        "callOI": 265,
+        "putSettle": 2534,
+        "putOI": 48
+      },
+      {
+        "strike": 24800,
+        "callSettle": 16,
+        "callOI": 194,
+        "putSettle": 2730,
+        "putOI": 39
+      },
+      {
+        "strike": 25000,
+        "callSettle": 13,
+        "callOI": 439,
+        "putSettle": 2926,
+        "putOI": 149
+      },
+      {
+        "strike": 25200,
+        "callSettle": 10,
+        "callOI": 198,
+        "putSettle": 3124,
+        "putOI": 3
+      },
+      {
+        "strike": 25400,
+        "callSettle": 8,
+        "callOI": 88,
+        "putSettle": 3321,
+        "putOI": 0
+      },
+      {
+        "strike": 25600,
+        "callSettle": 6,
+        "callOI": 331,
+        "putSettle": 3520,
+        "putOI": 0
+      },
+      {
+        "strike": 25800,
+        "callSettle": 5,
+        "callOI": 77,
+        "putSettle": 3719,
+        "putOI": 1
+      },
+      {
+        "strike": 26000,
+        "callSettle": 4,
+        "callOI": 389,
+        "putSettle": 3918,
+        "putOI": 0
+      },
+      {
+        "strike": 26200,
+        "callSettle": 3,
+        "callOI": 131,
+        "putSettle": 4117,
+        "putOI": 0
+      },
+      {
+        "strike": 26400,
+        "callSettle": 3,
+        "callOI": 108,
+        "putSettle": 4316,
+        "putOI": 0
+      },
+      {
+        "strike": 26600,
+        "callSettle": 2,
+        "callOI": 104,
+        "putSettle": 4516,
+        "putOI": 0
+      },
+      {
+        "strike": 26800,
+        "callSettle": 2,
+        "callOI": 101,
+        "putSettle": 4715,
+        "putOI": 0
+      },
+      {
+        "strike": 27000,
+        "callSettle": 1,
+        "callOI": 170,
+        "putSettle": 4915,
+        "putOI": 1
+      },
+      {
+        "strike": 27200,
+        "callSettle": 1,
+        "callOI": 83,
+        "putSettle": 5115,
+        "putOI": 0
+      },
+      {
+        "strike": 27400,
+        "callSettle": 1,
+        "callOI": 36,
+        "putSettle": 5315,
+        "putOI": 0
+      },
+      {
+        "strike": 27600,
+        "callSettle": 1,
+        "callOI": 46,
+        "putSettle": 5514,
+        "putOI": 0
+      },
+      {
+        "strike": 27800,
+        "callSettle": 1,
+        "callOI": 35,
+        "putSettle": 5714,
+        "putOI": 0
+      },
+      {
+        "strike": 28000,
+        "callSettle": 1,
+        "callOI": 178,
+        "putSettle": 5914,
+        "putOI": 0
+      },
+      {
+        "strike": 28200,
+        "callSettle": 1,
+        "callOI": 30,
+        "putSettle": 6114,
+        "putOI": 0
+      },
+      {
+        "strike": 28400,
+        "callSettle": 1,
+        "callOI": 34,
+        "putSettle": 6314,
+        "putOI": 0
+      },
+      {
+        "strike": 28600,
+        "callSettle": 1,
+        "callOI": 7,
+        "putSettle": 6514,
+        "putOI": 0
+      },
+      {
+        "strike": 28800,
+        "callSettle": 1,
+        "callOI": 11,
+        "putSettle": 6714,
+        "putOI": 0
+      },
+      {
+        "strike": 29000,
+        "callSettle": 1,
+        "callOI": 37,
+        "putSettle": 6914,
+        "putOI": 0
+      },
+      {
+        "strike": 29200,
+        "callSettle": 1,
+        "callOI": 5,
+        "putSettle": 7114,
+        "putOI": 0
+      },
+      {
+        "strike": 29400,
+        "callSettle": 1,
+        "callOI": 26,
+        "putSettle": 7314,
+        "putOI": 0
+      },
+      {
+        "strike": 29600,
+        "callSettle": 1,
+        "callOI": 31,
+        "putSettle": 7514,
+        "putOI": 0
+      },
+      {
+        "strike": 29800,
+        "callSettle": 1,
+        "callOI": 25,
+        "putSettle": 7714,
+        "putOI": 0
+      }
+    ]
+  }
 }
