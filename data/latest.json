@@ -1,7 +1,7 @@
 {
   "tradeDate": "2026-12-28",
   "contractMonth": "2027-01",
-  "updatedAtHKT": "2026-12-28 21:55 HKT",
+  "updatedAtHKT": "2026-12-29 20:08 HKT",
   "historyDays": 20,
   "historyDates": [
     "2026-11-30",
@@ -36,8 +36,8 @@
       "putSettle": 1,
       "putIV": 46,
       "putVol": 1,
-      "putOI": 183,
-      "putOIChg": 0
+      "putOI": 184,
+      "putOIChg": 1
     },
     {
       "strike": 15100,
@@ -49,8 +49,8 @@
       "putSettle": 1,
       "putIV": 45,
       "putVol": 2,
-      "putOI": 31,
-      "putOIChg": 0
+      "putOI": 33,
+      "putOIChg": 2
     },
     {
       "strike": 15200,
@@ -62,8 +62,8 @@
       "putSettle": 1,
       "putIV": 44,
       "putVol": 2,
-      "putOI": 24,
-      "putOIChg": 0
+      "putOI": 26,
+      "putOIChg": 2
     },
     {
       "strike": 15300,
@@ -101,8 +101,8 @@
       "putSettle": 1,
       "putIV": 42,
       "putVol": 11,
-      "putOI": 22,
-      "putOIChg": 0
+      "putOI": 33,
+      "putOIChg": 11
     },
     {
       "strike": 15600,
@@ -114,8 +114,8 @@
       "putSettle": 1,
       "putIV": 41,
       "putVol": 5,
-      "putOI": 14,
-      "putOIChg": 0
+      "putOI": 19,
+      "putOIChg": 5
     },
     {
       "strike": 15700,
@@ -166,8 +166,8 @@
       "putSettle": 1,
       "putIV": 39,
       "putVol": 5,
-      "putOI": 177,
-      "putOIChg": 0
+      "putOI": 182,
+      "putOIChg": 5
     },
     {
       "strike": 16100,
@@ -218,8 +218,8 @@
       "putSettle": 2,
       "putIV": 38,
       "putVol": 5,
-      "putOI": 55,
-      "putOIChg": 0
+      "putOI": 60,
+      "putOIChg": 5
     },
     {
       "strike": 16500,
@@ -257,8 +257,8 @@
       "putSettle": 2,
       "putIV": 36,
       "putVol": 5,
-      "putOI": 20,
-      "putOIChg": 0
+      "putOI": 25,
+      "putOIChg": 5
     },
     {
       "strike": 16800,
@@ -270,8 +270,8 @@
       "putSettle": 2,
       "putIV": 36,
       "putVol": 10,
-      "putOI": 65,
-      "putOIChg": 0
+      "putOI": 75,
+      "putOIChg": 10
     },
     {
       "strike": 16900,
@@ -296,8 +296,8 @@
       "putSettle": 3,
       "putIV": 36,
       "putVol": 5,
-      "putOI": 122,
-      "putOIChg": 0
+      "putOI": 124,
+      "putOIChg": 2
     },
     {
       "strike": 17100,
@@ -309,8 +309,8 @@
       "putSettle": 3,
       "putIV": 35,
       "putVol": 40,
-      "putOI": 27,
-      "putOIChg": 0
+      "putOI": 61,
+      "putOIChg": 34
     },
     {
       "strike": 17200,
@@ -322,8 +322,8 @@
       "putSettle": 3,
       "putIV": 34,
       "putVol": 8,
-      "putOI": 65,
-      "putOIChg": 0
+      "putOI": 73,
+      "putOIChg": 8
     },
     {
       "strike": 17300,
@@ -335,8 +335,8 @@
       "putSettle": 3,
       "putIV": 34,
       "putVol": 2,
-      "putOI": 81,
-      "putOIChg": 0
+      "putOI": 83,
+      "putOIChg": 2
     },
     {
       "strike": 17400,
@@ -465,8 +465,8 @@
       "putSettle": 8,
       "putIV": 30,
       "putVol": 13,
-      "putOI": 89,
-      "putOIChg": 0
+      "putOI": 97,
+      "putOIChg": 8
     },
     {
       "strike": 18400,
@@ -478,8 +478,8 @@
       "putSettle": 8,
       "putIV": 30,
       "putVol": 55,
-      "putOI": 52,
-      "putOIChg": 0
+      "putOI": 104,
+      "putOIChg": 52
     },
     {
       "strike": 18500,
@@ -491,8 +491,8 @@
       "putSettle": 9,
       "putIV": 29,
       "putVol": 16,
-      "putOI": 165,
-      "putOIChg": 0
+      "putOI": 171,
+      "putOIChg": 6
     },
     {
       "strike": 18600,
@@ -504,8 +504,8 @@
       "putSettle": 10,
       "putIV": 29,
       "putVol": 11,
-      "putOI": 116,
-      "putOIChg": 0
+      "putOI": 120,
+      "putOIChg": 4
     },
     {
       "strike": 18700,
@@ -530,8 +530,8 @@
       "putSettle": 11,
       "putIV": 28,
       "putVol": 167,
-      "putOI": 65,
-      "putOIChg": 0
+      "putOI": 206,
+      "putOIChg": 141
     },
     {
       "strike": 18900,
@@ -556,8 +556,8 @@
       "putSettle": 13,
       "putIV": 27,
       "putVol": 4,
-      "putOI": 201,
-      "putOIChg": 0
+      "putOI": 199,
+      "putOIChg": -2
     },
     {
       "strike": 19100,
@@ -569,8 +569,8 @@
       "putSettle": 15,
       "putIV": 27,
       "putVol": 8,
-      "putOI": 111,
-      "putOIChg": 0
+      "putOI": 110,
+      "putOIChg": -1
     },
     {
       "strike": 19200,
@@ -582,8 +582,8 @@
       "putSettle": 16,
       "putIV": 27,
       "putVol": 8,
-      "putOI": 90,
-      "putOIChg": 0
+      "putOI": 96,
+      "putOIChg": 6
     },
     {
       "strike": 19300,
@@ -595,8 +595,8 @@
       "putSettle": 17,
       "putIV": 26,
       "putVol": 1,
-      "putOI": 67,
-      "putOIChg": 0
+      "putOI": 68,
+      "putOIChg": 1
     },
     {
       "strike": 19400,
@@ -608,8 +608,8 @@
       "putSettle": 19,
       "putIV": 26,
       "putVol": 8,
-      "putOI": 49,
-      "putOIChg": 0
+      "putOI": 56,
+      "putOIChg": 7
     },
     {
       "strike": 19500,
@@ -621,8 +621,8 @@
       "putSettle": 21,
       "putIV": 25,
       "putVol": 22,
-      "putOI": 99,
-      "putOIChg": 0
+      "putOI": 121,
+      "putOIChg": 22
     },
     {
       "strike": 19600,
@@ -634,8 +634,8 @@
       "putSettle": 23,
       "putIV": 25,
       "putVol": 17,
-      "putOI": 85,
-      "putOIChg": 0
+      "putOI": 72,
+      "putOIChg": -13
     },
     {
       "strike": 19700,
@@ -647,8 +647,8 @@
       "putSettle": 25,
       "putIV": 25,
       "putVol": 11,
-      "putOI": 86,
-      "putOIChg": 0
+      "putOI": 87,
+      "putOIChg": 1
     },
     {
       "strike": 19800,
@@ -660,8 +660,8 @@
       "putSettle": 27,
       "putIV": 24,
       "putVol": 22,
-      "putOI": 135,
-      "putOIChg": 0
+      "putOI": 141,
+      "putOIChg": 6
     },
     {
       "strike": 19900,
@@ -673,8 +673,8 @@
       "putSettle": 29,
       "putIV": 24,
       "putVol": 11,
-      "putOI": 200,
-      "putOIChg": 0
+      "putOI": 190,
+      "putOIChg": -10
     },
     {
       "strike": 20000,
@@ -686,8 +686,8 @@
       "putSettle": 32,
       "putIV": 23,
       "putVol": 105,
-      "putOI": 525,
-      "putOIChg": 0
+      "putOI": 522,
+      "putOIChg": -3
     },
     {
       "strike": 20200,
@@ -699,8 +699,8 @@
       "putSettle": 38,
       "putIV": 22,
       "putVol": 2,
-      "putOI": 179,
-      "putOIChg": 0
+      "putOI": 180,
+      "putOIChg": 1
     },
     {
       "strike": 20400,
@@ -712,8 +712,8 @@
       "putSettle": 47,
       "putIV": 22,
       "putVol": 42,
-      "putOI": 216,
-      "putOIChg": 0
+      "putOI": 243,
+      "putOIChg": 27
     },
     {
       "strike": 20600,
@@ -725,8 +725,8 @@
       "putSettle": 57,
       "putIV": 21,
       "putVol": 66,
-      "putOI": 512,
-      "putOIChg": 0
+      "putOI": 553,
+      "putOIChg": 41
     },
     {
       "strike": 20800,
@@ -738,8 +738,8 @@
       "putSettle": 71,
       "putIV": 20,
       "putVol": 441,
-      "putOI": 154,
-      "putOIChg": 0
+      "putOI": 544,
+      "putOIChg": 390
     },
     {
       "strike": 21000,
@@ -751,8 +751,8 @@
       "putSettle": 88,
       "putIV": 20,
       "putVol": 747,
-      "putOI": 216,
-      "putOIChg": 0
+      "putOI": 803,
+      "putOIChg": 587
     },
     {
       "strike": 21200,
@@ -764,8 +764,8 @@
       "putSettle": 113,
       "putIV": 19,
       "putVol": 64,
-      "putOI": 635,
-      "putOIChg": 0
+      "putOI": 646,
+      "putOIChg": 11
     },
     {
       "strike": 21400,
@@ -777,21 +777,21 @@
       "putSettle": 144,
       "putIV": 19,
       "putVol": 52,
-      "putOI": 167,
-      "putOIChg": 0
+      "putOI": 185,
+      "putOIChg": 18
     },
     {
       "strike": 21600,
       "callSettle": 973,
       "callIV": 18,
       "callVol": 1,
-      "callOI": 6,
-      "callOIChg": 0,
+      "callOI": 7,
+      "callOIChg": 1,
       "putSettle": 184,
       "putIV": 18,
       "putVol": 183,
-      "putOI": 352,
-      "putOIChg": 0
+      "putOI": 331,
+      "putOIChg": -21
     },
     {
       "strike": 21800,
@@ -803,29 +803,29 @@
       "putSettle": 232,
       "putIV": 18,
       "putVol": 128,
-      "putOI": 337,
-      "putOIChg": 0
+      "putOI": 396,
+      "putOIChg": 59
     },
     {
       "strike": 22000,
       "callSettle": 693,
       "callIV": 18,
       "callVol": 200,
-      "callOI": 76,
-      "callOIChg": 0,
+      "callOI": 276,
+      "callOIChg": 200,
       "putSettle": 299,
       "putIV": 18,
       "putVol": 973,
-      "putOI": 319,
-      "putOIChg": 0
+      "putOI": 1223,
+      "putOIChg": 904
     },
     {
       "strike": 22200,
       "callSettle": 569,
       "callIV": 18,
       "callVol": 8,
-      "callOI": 117,
-      "callOIChg": 0,
+      "callOI": 115,
+      "callOIChg": -2,
       "putSettle": 372,
       "putIV": 17,
       "putVol": 50,
@@ -837,60 +837,60 @@
       "callSettle": 464,
       "callIV": 18,
       "callVol": 239,
-      "callOI": 321,
-      "callOIChg": 0,
+      "callOI": 449,
+      "callOIChg": 128,
       "putSettle": 469,
       "putIV": 17,
       "putVol": 238,
-      "putOI": 731,
-      "putOIChg": 0
+      "putOI": 884,
+      "putOIChg": 153
     },
     {
       "strike": 22600,
       "callSettle": 370,
       "callIV": 17,
       "callVol": 245,
-      "callOI": 79,
-      "callOIChg": 0,
+      "callOI": 264,
+      "callOIChg": 185,
       "putSettle": 578,
       "putIV": 17,
       "putVol": 229,
-      "putOI": 248,
-      "putOIChg": 0
+      "putOI": 365,
+      "putOIChg": 117
     },
     {
       "strike": 22800,
       "callSettle": 293,
       "callIV": 17,
       "callVol": 148,
-      "callOI": 373,
-      "callOIChg": 0,
+      "callOI": 349,
+      "callOIChg": -24,
       "putSettle": 701,
       "putIV": 17,
       "putVol": 13,
-      "putOI": 145,
-      "putOIChg": 0
+      "putOI": 135,
+      "putOIChg": -10
     },
     {
       "strike": 23000,
       "callSettle": 228,
       "callIV": 17,
       "callVol": 99,
-      "callOI": 598,
-      "callOIChg": 0,
+      "callOI": 611,
+      "callOIChg": 13,
       "putSettle": 842,
       "putIV": 17,
       "putVol": 89,
-      "putOI": 570,
-      "putOIChg": 0
+      "putOI": 534,
+      "putOIChg": -36
     },
     {
       "strike": 23200,
       "callSettle": 182,
       "callIV": 18,
       "callVol": 293,
-      "callOI": 156,
-      "callOIChg": 0,
+      "callOI": 359,
+      "callOIChg": 203,
       "putSettle": 994,
       "putIV": 18,
       "putVol": 2,
@@ -902,8 +902,8 @@
       "callSettle": 139,
       "callIV": 18,
       "callVol": 64,
-      "callOI": 174,
-      "callOIChg": 0,
+      "callOI": 192,
+      "callOIChg": 18,
       "putSettle": 1155,
       "putIV": 18,
       "putVol": 3,
@@ -915,21 +915,21 @@
       "callSettle": 106,
       "callIV": 18,
       "callVol": 65,
-      "callOI": 240,
-      "callOIChg": 0,
+      "callOI": 249,
+      "callOIChg": 9,
       "putSettle": 1313,
       "putIV": 17,
       "putVol": 1,
-      "putOI": 60,
-      "putOIChg": 0
+      "putOI": 61,
+      "putOIChg": 1
     },
     {
       "strike": 23800,
       "callSettle": 83,
       "callIV": 18,
       "callVol": 34,
-      "callOI": 138,
-      "callOIChg": 0,
+      "callOI": 136,
+      "callOIChg": -2,
       "putSettle": 1490,
       "putIV": 18,
       "putVol": 0,
@@ -941,8 +941,8 @@
       "callSettle": 62,
       "callIV": 18,
       "callVol": 228,
-      "callOI": 954,
-      "callOIChg": 0,
+      "callOI": 1105,
+      "callOIChg": 151,
       "putSettle": 1669,
       "putIV": 18,
       "putVol": 0,
@@ -954,8 +954,8 @@
       "callSettle": 48,
       "callIV": 19,
       "callVol": 38,
-      "callOI": 277,
-      "callOIChg": 0,
+      "callOI": 275,
+      "callOIChg": -2,
       "putSettle": 1854,
       "putIV": 18,
       "putVol": 0,
@@ -967,8 +967,8 @@
       "callSettle": 37,
       "callIV": 19,
       "callVol": 39,
-      "callOI": 139,
-      "callOIChg": 0,
+      "callOI": 127,
+      "callOIChg": -12,
       "putSettle": 2043,
       "putIV": 18,
       "putVol": 0,
@@ -980,8 +980,8 @@
       "callSettle": 29,
       "callIV": 19,
       "callVol": 76,
-      "callOI": 297,
-      "callOIChg": 0,
+      "callOI": 286,
+      "callOIChg": -11,
       "putSettle": 2234,
       "putIV": 18,
       "putVol": 0,
@@ -1006,8 +1006,8 @@
       "callSettle": 17,
       "callIV": 20,
       "callVol": 48,
-      "callOI": 441,
-      "callOIChg": 0,
+      "callOI": 459,
+      "callOIChg": 18,
       "putSettle": 2623,
       "putIV": 18,
       "putVol": 0,
@@ -1019,8 +1019,8 @@
       "callSettle": 14,
       "callIV": 20,
       "callVol": 31,
-      "callOI": 240,
-      "callOIChg": 0,
+      "callOI": 222,
+      "callOIChg": -18,
       "putSettle": 2819,
       "putIV": 17,
       "putVol": 0,
@@ -1032,8 +1032,8 @@
       "callSettle": 11,
       "callIV": 21,
       "callVol": 21,
-      "callOI": 127,
-      "callOIChg": 0,
+      "callOI": 133,
+      "callOIChg": 6,
       "putSettle": 3016,
       "putIV": 16,
       "putVol": 0,
@@ -1045,8 +1045,8 @@
       "callSettle": 8,
       "callIV": 21,
       "callVol": 7,
-      "callOI": 405,
-      "callOIChg": 0,
+      "callOI": 409,
+      "callOIChg": 4,
       "putSettle": 3213,
       "putIV": 0,
       "putVol": 0,
@@ -1058,8 +1058,8 @@
       "callSettle": 6,
       "callIV": 21,
       "callVol": 2,
-      "callOI": 169,
-      "callOIChg": 0,
+      "callOI": 171,
+      "callOIChg": 2,
       "putSettle": 3412,
       "putIV": 0,
       "putVol": 0,
@@ -1071,8 +1071,8 @@
       "callSettle": 5,
       "callIV": 21,
       "callVol": 17,
-      "callOI": 444,
-      "callOIChg": 0,
+      "callOI": 445,
+      "callOIChg": 1,
       "putSettle": 3610,
       "putIV": 0,
       "putVol": 0,
@@ -1084,8 +1084,8 @@
       "callSettle": 4,
       "callIV": 22,
       "callVol": 10,
-      "callOI": 188,
-      "callOIChg": 0,
+      "callOI": 198,
+      "callOIChg": 10,
       "putSettle": 3809,
       "putIV": 0,
       "putVol": 0,
@@ -2158,8 +2158,8 @@
         "putSettle": 1,
         "putIV": 74,
         "putVol": 1,
-        "putOI": 283,
-        "putOIChg": 0
+        "putOI": 282,
+        "putOIChg": -1
       },
       {
         "strike": 19300,
@@ -2210,8 +2210,8 @@
         "putSettle": 1,
         "putIV": 65,
         "putVol": 3,
-        "putOI": 1257,
-        "putOIChg": 0
+        "putOI": 1256,
+        "putOIChg": -1
       },
       {
         "strike": 19700,
@@ -2223,8 +2223,8 @@
         "putSettle": 1,
         "putIV": 63,
         "putVol": 3,
-        "putOI": 863,
-        "putOIChg": 0
+        "putOI": 864,
+        "putOIChg": 1
       },
       {
         "strike": 19800,
@@ -2262,8 +2262,8 @@
         "putSettle": 1,
         "putIV": 56,
         "putVol": 18,
-        "putOI": 3484,
-        "putOIChg": 0
+        "putOI": 3483,
+        "putOIChg": -1
       },
       {
         "strike": 20200,
@@ -2275,21 +2275,21 @@
         "putSettle": 1,
         "putIV": 51,
         "putVol": 15,
-        "putOI": 1695,
-        "putOIChg": 0
+        "putOI": 1700,
+        "putOIChg": 5
       },
       {
         "strike": 20400,
         "callSettle": 1964,
         "callIV": 57,
         "callVol": 7,
-        "callOI": 0,
-        "callOIChg": 0,
+        "callOI": 7,
+        "callOIChg": 7,
         "putSettle": 1,
         "putIV": 47,
         "putVol": 48,
-        "putOI": 897,
-        "putOIChg": 0
+        "putOI": 896,
+        "putOIChg": -1
       },
       {
         "strike": 20600,
@@ -2314,8 +2314,8 @@
         "putSettle": 1,
         "putIV": 38,
         "putVol": 15,
-        "putOI": 1029,
-        "putOIChg": 0
+        "putOI": 1024,
+        "putOIChg": -5
       },
       {
         "strike": 21000,
@@ -2327,8 +2327,8 @@
         "putSettle": 1,
         "putIV": 33,
         "putVol": 26,
-        "putOI": 1273,
-        "putOIChg": 0
+        "putOI": 1255,
+        "putOIChg": -18
       },
       {
         "strike": 21200,
@@ -2340,8 +2340,8 @@
         "putSettle": 1,
         "putIV": 29,
         "putVol": 368,
-        "putOI": 1387,
-        "putOIChg": 0
+        "putOI": 1731,
+        "putOIChg": 344
       },
       {
         "strike": 21400,
@@ -2353,8 +2353,8 @@
         "putSettle": 1,
         "putIV": 24,
         "putVol": 102,
-        "putOI": 1080,
-        "putOIChg": 0
+        "putOI": 1078,
+        "putOIChg": -2
       },
       {
         "strike": 21600,
@@ -2366,107 +2366,107 @@
         "putSettle": 3,
         "putIV": 23,
         "putVol": 446,
-        "putOI": 1053,
-        "putOIChg": 0
+        "putOI": 1253,
+        "putOIChg": 200
       },
       {
         "strike": 21800,
         "callSettle": 574,
         "callIV": 24,
         "callVol": 4,
-        "callOI": 202,
-        "callOIChg": 0,
+        "callOI": 199,
+        "callOIChg": -3,
         "putSettle": 7,
         "putIV": 20,
         "putVol": 645,
-        "putOI": 1469,
-        "putOIChg": 0
+        "putOI": 1407,
+        "putOIChg": -62
       },
       {
         "strike": 22000,
         "callSettle": 385,
         "callIV": 20,
         "callVol": 29,
-        "callOI": 3213,
-        "callOIChg": 0,
+        "callOI": 3201,
+        "callOIChg": -12,
         "putSettle": 19,
         "putIV": 18,
         "putVol": 700,
-        "putOI": 1886,
-        "putOIChg": 0
+        "putOI": 2055,
+        "putOIChg": 169
       },
       {
         "strike": 22200,
         "callSettle": 218,
         "callIV": 18,
         "callVol": 64,
-        "callOI": 660,
-        "callOIChg": 0,
+        "callOI": 661,
+        "callOIChg": 1,
         "putSettle": 52,
         "putIV": 17,
         "putVol": 926,
-        "putOI": 1623,
-        "putOIChg": 0
+        "putOI": 1765,
+        "putOIChg": 142
       },
       {
         "strike": 22400,
         "callSettle": 98,
         "callIV": 17,
         "callVol": 578,
-        "callOI": 739,
-        "callOIChg": 0,
+        "callOI": 926,
+        "callOIChg": 187,
         "putSettle": 132,
         "putIV": 16,
         "putVol": 1511,
-        "putOI": 1461,
-        "putOIChg": 0
+        "putOI": 1066,
+        "putOIChg": -395
       },
       {
         "strike": 22600,
         "callSettle": 35,
         "callIV": 17,
         "callVol": 1675,
-        "callOI": 2715,
-        "callOIChg": 0,
+        "callOI": 2940,
+        "callOIChg": 225,
         "putSettle": 271,
         "putIV": 16,
         "putVol": 630,
-        "putOI": 2710,
-        "putOIChg": 0
+        "putOI": 2720,
+        "putOIChg": 10
       },
       {
         "strike": 22800,
         "callSettle": 13,
         "callIV": 19,
         "callVol": 1236,
-        "callOI": 2532,
-        "callOIChg": 0,
+        "callOI": 2630,
+        "callOIChg": 98,
         "putSettle": 447,
         "putIV": 16,
         "putVol": 46,
-        "putOI": 1575,
-        "putOIChg": 0
+        "putOI": 1571,
+        "putOIChg": -4
       },
       {
         "strike": 23000,
         "callSettle": 6,
         "callIV": 21,
         "callVol": 819,
-        "callOI": 1758,
-        "callOIChg": 0,
+        "callOI": 1838,
+        "callOIChg": 80,
         "putSettle": 639,
         "putIV": 0,
         "putVol": 8,
-        "putOI": 2070,
-        "putOIChg": 0
+        "putOI": 2069,
+        "putOIChg": -1
       },
       {
         "strike": 23200,
         "callSettle": 3,
         "callIV": 24,
         "callVol": 398,
-        "callOI": 893,
-        "callOIChg": 0,
+        "callOI": 630,
+        "callOIChg": -263,
         "putSettle": 836,
         "putIV": 0,
         "putVol": 3,
@@ -2478,8 +2478,8 @@
         "callSettle": 1,
         "callIV": 25,
         "callVol": 94,
-        "callOI": 703,
-        "callOIChg": 0,
+        "callOI": 728,
+        "callOIChg": 25,
         "putSettle": 1036,
         "putIV": 0,
         "putVol": 3,
@@ -2491,8 +2491,8 @@
         "callSettle": 1,
         "callIV": 29,
         "callVol": 51,
-        "callOI": 699,
-        "callOIChg": 0,
+        "callOI": 716,
+        "callOIChg": 17,
         "putSettle": 1235,
         "putIV": 0,
         "putVol": 0,
@@ -2504,21 +2504,21 @@
         "callSettle": 1,
         "callIV": 33,
         "callVol": 33,
-        "callOI": 1279,
-        "callOIChg": 0,
+        "callOI": 1273,
+        "callOIChg": -6,
         "putSettle": 1435,
         "putIV": 0,
         "putVol": 8,
-        "putOI": 192,
-        "putOIChg": 0
+        "putOI": 191,
+        "putOIChg": -1
       },
       {
         "strike": 24000,
         "callSettle": 1,
         "callIV": 37,
         "callVol": 108,
-        "callOI": 1483,
-        "callOIChg": 0,
+        "callOI": 1422,
+        "callOIChg": -61,
         "putSettle": 1633,
         "putIV": 0,
         "putVol": 0,
@@ -2530,8 +2530,8 @@
         "callSettle": 1,
         "callIV": 40,
         "callVol": 59,
-        "callOI": 432,
-        "callOIChg": 0,
+        "callOI": 484,
+        "callOIChg": 52,
         "putSettle": 1843,
         "putIV": 44,
         "putVol": 0,
@@ -2543,8 +2543,8 @@
         "callSettle": 1,
         "callIV": 44,
         "callVol": 7,
-        "callOI": 514,
-        "callOIChg": 0,
+        "callOI": 519,
+        "callOIChg": 5,
         "putSettle": 2042,
         "putIV": 44,
         "putVol": 0,
@@ -2569,8 +2569,8 @@
         "callSettle": 1,
         "callIV": 52,
         "callVol": 42,
-        "callOI": 505,
-        "callOIChg": 0,
+        "callOI": 545,
+        "callOIChg": 40,
         "putSettle": 2441,
         "putIV": 0,
         "putVol": 0,
@@ -2582,21 +2582,21 @@
         "callSettle": 1,
         "callIV": 55,
         "callVol": 37,
-        "callOI": 3218,
-        "callOIChg": 0,
+        "callOI": 3253,
+        "callOIChg": 35,
         "putSettle": 2641,
         "putIV": 0,
         "putVol": 1,
-        "putOI": 380,
-        "putOIChg": 0
+        "putOI": 379,
+        "putOIChg": -1
       },
       {
         "strike": 25200,
         "callSettle": 1,
         "callIV": 59,
         "callVol": 37,
-        "callOI": 551,
-        "callOIChg": 0,
+        "callOI": 586,
+        "callOIChg": 35,
         "putSettle": 2840,
         "putIV": 0,
         "putVol": 0,
@@ -2639,8 +2639,8 @@
         "putSettle": 3435,
         "putIV": 0,
         "putVol": 1,
-        "putOI": 63,
-        "putOIChg": 0
+        "putOI": 62,
+        "putOIChg": -1
       },
       {
         "strike": 26000,
@@ -3382,8 +3382,8 @@
         "putSettle": 1,
         "putIV": 46,
         "putVol": 1,
-        "putOI": 183,
-        "putOIChg": 0
+        "putOI": 184,
+        "putOIChg": 1
       },
       {
         "strike": 15100,
@@ -3395,8 +3395,8 @@
         "putSettle": 1,
         "putIV": 45,
         "putVol": 2,
-        "putOI": 31,
-        "putOIChg": 0
+        "putOI": 33,
+        "putOIChg": 2
       },
       {
         "strike": 15200,
@@ -3408,8 +3408,8 @@
         "putSettle": 1,
         "putIV": 44,
         "putVol": 2,
-        "putOI": 24,
-        "putOIChg": 0
+        "putOI": 26,
+        "putOIChg": 2
       },
       {
         "strike": 15300,
@@ -3447,8 +3447,8 @@
         "putSettle": 1,
         "putIV": 42,
         "putVol": 11,
-        "putOI": 22,
-        "putOIChg": 0
+        "putOI": 33,
+        "putOIChg": 11
       },
       {
         "strike": 15600,
@@ -3460,8 +3460,8 @@
         "putSettle": 1,
         "putIV": 41,
         "putVol": 5,
-        "putOI": 14,
-        "putOIChg": 0
+        "putOI": 19,
+        "putOIChg": 5
       },
       {
         "strike": 15700,
@@ -3512,8 +3512,8 @@
         "putSettle": 1,
         "putIV": 39,
         "putVol": 5,
-        "putOI": 177,
-        "putOIChg": 0
+        "putOI": 182,
+        "putOIChg": 5
       },
       {
         "strike": 16100,
@@ -3564,8 +3564,8 @@
         "putSettle": 2,
         "putIV": 38,
         "putVol": 5,
-        "putOI": 55,
-        "putOIChg": 0
+        "putOI": 60,
+        "putOIChg": 5
       },
       {
         "strike": 16500,
@@ -3603,8 +3603,8 @@
         "putSettle": 2,
         "putIV": 36,
         "putVol": 5,
-        "putOI": 20,
-        "putOIChg": 0
+        "putOI": 25,
+        "putOIChg": 5
       },
       {
         "strike": 16800,
@@ -3616,8 +3616,8 @@
         "putSettle": 2,
         "putIV": 36,
         "putVol": 10,
-        "putOI": 65,
-        "putOIChg": 0
+        "putOI": 75,
+        "putOIChg": 10
       },
       {
         "strike": 16900,
@@ -3642,8 +3642,8 @@
         "putSettle": 3,
         "putIV": 36,
         "putVol": 5,
-        "putOI": 122,
-        "putOIChg": 0
+        "putOI": 124,
+        "putOIChg": 2
       },
       {
         "strike": 17100,
@@ -3655,8 +3655,8 @@
         "putSettle": 3,
         "putIV": 35,
         "putVol": 40,
-        "putOI": 27,
-        "putOIChg": 0
+        "putOI": 61,
+        "putOIChg": 34
       },
       {
         "strike": 17200,
@@ -3668,8 +3668,8 @@
         "putSettle": 3,
         "putIV": 34,
         "putVol": 8,
-        "putOI": 65,
-        "putOIChg": 0
+        "putOI": 73,
+        "putOIChg": 8
       },
       {
         "strike": 17300,
@@ -3681,8 +3681,8 @@
         "putSettle": 3,
         "putIV": 34,
         "putVol": 2,
-        "putOI": 81,
-        "putOIChg": 0
+        "putOI": 83,
+        "putOIChg": 2
       },
       {
         "strike": 17400,
@@ -3811,8 +3811,8 @@
         "putSettle": 8,
         "putIV": 30,
         "putVol": 13,
-        "putOI": 89,
-        "putOIChg": 0
+        "putOI": 97,
+        "putOIChg": 8
       },
       {
         "strike": 18400,
@@ -3824,8 +3824,8 @@
         "putSettle": 8,
         "putIV": 30,
         "putVol": 55,
-        "putOI": 52,
-        "putOIChg": 0
+        "putOI": 104,
+        "putOIChg": 52
       },
       {
         "strike": 18500,
@@ -3837,8 +3837,8 @@
         "putSettle": 9,
         "putIV": 29,
         "putVol": 16,
-        "putOI": 165,
-        "putOIChg": 0
+        "putOI": 171,
+        "putOIChg": 6
       },
       {
         "strike": 18600,
@@ -3850,8 +3850,8 @@
         "putSettle": 10,
         "putIV": 29,
         "putVol": 11,
-        "putOI": 116,
-        "putOIChg": 0
+        "putOI": 120,
+        "putOIChg": 4
       },
       {
         "strike": 18700,
@@ -3876,8 +3876,8 @@
         "putSettle": 11,
         "putIV": 28,
         "putVol": 167,
-        "putOI": 65,
-        "putOIChg": 0
+        "putOI": 206,
+        "putOIChg": 141
       },
       {
         "strike": 18900,
@@ -3902,8 +3902,8 @@
         "putSettle": 13,
         "putIV": 27,
         "putVol": 4,
-        "putOI": 201,
-        "putOIChg": 0
+        "putOI": 199,
+        "putOIChg": -2
       },
       {
         "strike": 19100,
@@ -3915,8 +3915,8 @@
         "putSettle": 15,
         "putIV": 27,
         "putVol": 8,
-        "putOI": 111,
-        "putOIChg": 0
+        "putOI": 110,
+        "putOIChg": -1
       },
       {
         "strike": 19200,
@@ -3928,8 +3928,8 @@
         "putSettle": 16,
         "putIV": 27,
         "putVol": 8,
-        "putOI": 90,
-        "putOIChg": 0
+        "putOI": 96,
+        "putOIChg": 6
       },
       {
         "strike": 19300,
@@ -3941,8 +3941,8 @@
         "putSettle": 17,
         "putIV": 26,
         "putVol": 1,
-        "putOI": 67,
-        "putOIChg": 0
+        "putOI": 68,
+        "putOIChg": 1
       },
       {
         "strike": 19400,
@@ -3954,8 +3954,8 @@
         "putSettle": 19,
         "putIV": 26,
         "putVol": 8,
-        "putOI": 49,
-        "putOIChg": 0
+        "putOI": 56,
+        "putOIChg": 7
       },
       {
         "strike": 19500,
@@ -3967,8 +3967,8 @@
         "putSettle": 21,
         "putIV": 25,
         "putVol": 22,
-        "putOI": 99,
-        "putOIChg": 0
+        "putOI": 121,
+        "putOIChg": 22
       },
       {
         "strike": 19600,
@@ -3980,8 +3980,8 @@
         "putSettle": 23,
         "putIV": 25,
         "putVol": 17,
-        "putOI": 85,
-        "putOIChg": 0
+        "putOI": 72,
+        "putOIChg": -13
       },
       {
         "strike": 19700,
@@ -3993,8 +3993,8 @@
         "putSettle": 25,
         "putIV": 25,
         "putVol": 11,
-        "putOI": 86,
-        "putOIChg": 0
+        "putOI": 87,
+        "putOIChg": 1
       },
       {
         "strike": 19800,
@@ -4006,8 +4006,8 @@
         "putSettle": 27,
         "putIV": 24,
         "putVol": 22,
-        "putOI": 135,
-        "putOIChg": 0
+        "putOI": 141,
+        "putOIChg": 6
       },
       {
         "strike": 19900,
@@ -4019,8 +4019,8 @@
         "putSettle": 29,
         "putIV": 24,
         "putVol": 11,
-        "putOI": 200,
-        "putOIChg": 0
+        "putOI": 190,
+        "putOIChg": -10
       },
       {
         "strike": 20000,
@@ -4032,8 +4032,8 @@
         "putSettle": 32,
         "putIV": 23,
         "putVol": 105,
-        "putOI": 525,
-        "putOIChg": 0
+        "putOI": 522,
+        "putOIChg": -3
       },
       {
         "strike": 20200,
@@ -4045,8 +4045,8 @@
         "putSettle": 38,
         "putIV": 22,
         "putVol": 2,
-        "putOI": 179,
-        "putOIChg": 0
+        "putOI": 180,
+        "putOIChg": 1
       },
       {
         "strike": 20400,
@@ -4058,8 +4058,8 @@
         "putSettle": 47,
         "putIV": 22,
         "putVol": 42,
-        "putOI": 216,
-        "putOIChg": 0
+        "putOI": 243,
+        "putOIChg": 27
       },
       {
         "strike": 20600,
@@ -4071,8 +4071,8 @@
         "putSettle": 57,
         "putIV": 21,
         "putVol": 66,
-        "putOI": 512,
-        "putOIChg": 0
+        "putOI": 553,
+        "putOIChg": 41
       },
       {
         "strike": 20800,
@@ -4084,8 +4084,8 @@
         "putSettle": 71,
         "putIV": 20,
         "putVol": 441,
-        "putOI": 154,
-        "putOIChg": 0
+        "putOI": 544,
+        "putOIChg": 390
       },
       {
         "strike": 21000,
@@ -4097,8 +4097,8 @@
         "putSettle": 88,
         "putIV": 20,
         "putVol": 747,
-        "putOI": 216,
-        "putOIChg": 0
+        "putOI": 803,
+        "putOIChg": 587
       },
       {
         "strike": 21200,
@@ -4110,8 +4110,8 @@
         "putSettle": 113,
         "putIV": 19,
         "putVol": 64,
-        "putOI": 635,
-        "putOIChg": 0
+        "putOI": 646,
+        "putOIChg": 11
       },
       {
         "strike": 21400,
@@ -4123,21 +4123,21 @@
         "putSettle": 144,
         "putIV": 19,
         "putVol": 52,
-        "putOI": 167,
-        "putOIChg": 0
+        "putOI": 185,
+        "putOIChg": 18
       },
       {
         "strike": 21600,
         "callSettle": 973,
         "callIV": 18,
         "callVol": 1,
-        "callOI": 6,
-        "callOIChg": 0,
+        "callOI": 7,
+        "callOIChg": 1,
         "putSettle": 184,
         "putIV": 18,
         "putVol": 183,
-        "putOI": 352,
-        "putOIChg": 0
+        "putOI": 331,
+        "putOIChg": -21
       },
       {
         "strike": 21800,
@@ -4149,29 +4149,29 @@
         "putSettle": 232,
         "putIV": 18,
         "putVol": 128,
-        "putOI": 337,
-        "putOIChg": 0
+        "putOI": 396,
+        "putOIChg": 59
       },
       {
         "strike": 22000,
         "callSettle": 693,
         "callIV": 18,
         "callVol": 200,
-        "callOI": 76,
-        "callOIChg": 0,
+        "callOI": 276,
+        "callOIChg": 200,
         "putSettle": 299,
         "putIV": 18,
         "putVol": 973,
-        "putOI": 319,
-        "putOIChg": 0
+        "putOI": 1223,
+        "putOIChg": 904
       },
       {
         "strike": 22200,
         "callSettle": 569,
         "callIV": 18,
         "callVol": 8,
-        "callOI": 117,
-        "callOIChg": 0,
+        "callOI": 115,
+        "callOIChg": -2,
         "putSettle": 372,
         "putIV": 17,
         "putVol": 50,
@@ -4183,60 +4183,60 @@
         "callSettle": 464,
         "callIV": 18,
         "callVol": 239,
-        "callOI": 321,
-        "callOIChg": 0,
+        "callOI": 449,
+        "callOIChg": 128,
         "putSettle": 469,
         "putIV": 17,
         "putVol": 238,
-        "putOI": 731,
-        "putOIChg": 0
+        "putOI": 884,
+        "putOIChg": 153
       },
       {
         "strike": 22600,
         "callSettle": 370,
         "callIV": 17,
         "callVol": 245,
-        "callOI": 79,
-        "callOIChg": 0,
+        "callOI": 264,
+        "callOIChg": 185,
         "putSettle": 578,
         "putIV": 17,
         "putVol": 229,
-        "putOI": 248,
-        "putOIChg": 0
+        "putOI": 365,
+        "putOIChg": 117
       },
       {
         "strike": 22800,
         "callSettle": 293,
         "callIV": 17,
         "callVol": 148,
-        "callOI": 373,
-        "callOIChg": 0,
+        "callOI": 349,
+        "callOIChg": -24,
         "putSettle": 701,
         "putIV": 17,
         "putVol": 13,
-        "putOI": 145,
-        "putOIChg": 0
+        "putOI": 135,
+        "putOIChg": -10
       },
       {
         "strike": 23000,
         "callSettle": 228,
         "callIV": 17,
         "callVol": 99,
-        "callOI": 598,
-        "callOIChg": 0,
+        "callOI": 611,
+        "callOIChg": 13,
         "putSettle": 842,
         "putIV": 17,
         "putVol": 89,
-        "putOI": 570,
-        "putOIChg": 0
+        "putOI": 534,
+        "putOIChg": -36
       },
       {
         "strike": 23200,
         "callSettle": 182,
         "callIV": 18,
         "callVol": 293,
-        "callOI": 156,
-        "callOIChg": 0,
+        "callOI": 359,
+        "callOIChg": 203,
         "putSettle": 994,
         "putIV": 18,
         "putVol": 2,
@@ -4248,8 +4248,8 @@
         "callSettle": 139,
         "callIV": 18,
         "callVol": 64,
-        "callOI": 174,
-        "callOIChg": 0,
+        "callOI": 192,
+        "callOIChg": 18,
         "putSettle": 1155,
         "putIV": 18,
         "putVol": 3,
@@ -4261,21 +4261,21 @@
         "callSettle": 106,
         "callIV": 18,
         "callVol": 65,
-        "callOI": 240,
-        "callOIChg": 0,
+        "callOI": 249,
+        "callOIChg": 9,
         "putSettle": 1313,
         "putIV": 17,
         "putVol": 1,
-        "putOI": 60,
-        "putOIChg": 0
+        "putOI": 61,
+        "putOIChg": 1
       },
       {
         "strike": 23800,
         "callSettle": 83,
         "callIV": 18,
         "callVol": 34,
-        "callOI": 138,
-        "callOIChg": 0,
+        "callOI": 136,
+        "callOIChg": -2,
         "putSettle": 1490,
         "putIV": 18,
         "putVol": 0,
@@ -4287,8 +4287,8 @@
         "callSettle": 62,
         "callIV": 18,
         "callVol": 228,
-        "callOI": 954,
-        "callOIChg": 0,
+        "callOI": 1105,
+        "callOIChg": 151,
         "putSettle": 1669,
         "putIV": 18,
         "putVol": 0,
@@ -4300,8 +4300,8 @@
         "callSettle": 48,
         "callIV": 19,
         "callVol": 38,
-        "callOI": 277,
-        "callOIChg": 0,
+        "callOI": 275,
+        "callOIChg": -2,
         "putSettle": 1854,
         "putIV": 18,
         "putVol": 0,
@@ -4313,8 +4313,8 @@
         "callSettle": 37,
         "callIV": 19,
         "callVol": 39,
-        "callOI": 139,
-        "callOIChg": 0,
+        "callOI": 127,
+        "callOIChg": -12,
         "putSettle": 2043,
         "putIV": 18,
         "putVol": 0,
@@ -4326,8 +4326,8 @@
         "callSettle": 29,
         "callIV": 19,
         "callVol": 76,
-        "callOI": 297,
-        "callOIChg": 0,
+        "callOI": 286,
+        "callOIChg": -11,
         "putSettle": 2234,
         "putIV": 18,
         "putVol": 0,
@@ -4352,8 +4352,8 @@
         "callSettle": 17,
         "callIV": 20,
         "callVol": 48,
-        "callOI": 441,
-        "callOIChg": 0,
+        "callOI": 459,
+        "callOIChg": 18,
         "putSettle": 2623,
         "putIV": 18,
         "putVol": 0,
@@ -4365,8 +4365,8 @@
         "callSettle": 14,
         "callIV": 20,
         "callVol": 31,
-        "callOI": 240,
-        "callOIChg": 0,
+        "callOI": 222,
+        "callOIChg": -18,
         "putSettle": 2819,
         "putIV": 17,
         "putVol": 0,
@@ -4378,8 +4378,8 @@
         "callSettle": 11,
         "callIV": 21,
         "callVol": 21,
-        "callOI": 127,
-        "callOIChg": 0,
+        "callOI": 133,
+        "callOIChg": 6,
         "putSettle": 3016,
         "putIV": 16,
         "putVol": 0,
@@ -4391,8 +4391,8 @@
         "callSettle": 8,
         "callIV": 21,
         "callVol": 7,
-        "callOI": 405,
-        "callOIChg": 0,
+        "callOI": 409,
+        "callOIChg": 4,
         "putSettle": 3213,
         "putIV": 0,
         "putVol": 0,
@@ -4404,8 +4404,8 @@
         "callSettle": 6,
         "callIV": 21,
         "callVol": 2,
-        "callOI": 169,
-        "callOIChg": 0,
+        "callOI": 171,
+        "callOIChg": 2,
         "putSettle": 3412,
         "putIV": 0,
         "putVol": 0,
@@ -4417,8 +4417,8 @@
         "callSettle": 5,
         "callIV": 21,
         "callVol": 17,
-        "callOI": 444,
-        "callOIChg": 0,
+        "callOI": 445,
+        "callOIChg": 1,
         "putSettle": 3610,
         "putIV": 0,
         "putVol": 0,
@@ -4430,8 +4430,8 @@
         "callSettle": 4,
         "callIV": 22,
         "callVol": 10,
-        "callOI": 188,
-        "callOIChg": 0,
+        "callOI": 198,
+        "callOIChg": 10,
         "putSettle": 3809,
         "putIV": 0,
         "putVol": 0,
@@ -4683,11 +4683,11 @@
       "vol": 167,
       "avgVol": 7.4,
       "ratio": 16.7,
-      "oi": 65,
-      "oiChg": 0,
+      "oi": 206,
+      "oiChg": 141,
       "iv": 28,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4698,11 +4698,11 @@
       "vol": 441,
       "avgVol": 27.6,
       "ratio": 15.99,
-      "oi": 154,
-      "oiChg": 0,
+      "oi": 544,
+      "oiChg": 390,
       "iv": 20,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4713,11 +4713,11 @@
       "vol": 747,
       "avgVol": 47.2,
       "ratio": 15.84,
-      "oi": 216,
-      "oiChg": 0,
+      "oi": 803,
+      "oiChg": 587,
       "iv": 20,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4728,11 +4728,11 @@
       "vol": 229,
       "avgVol": 15.4,
       "ratio": 14.9,
-      "oi": 248,
-      "oiChg": 0,
+      "oi": 365,
+      "oiChg": 117,
       "iv": 17,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4743,11 +4743,11 @@
       "vol": 200,
       "avgVol": 13.5,
       "ratio": 14.84,
-      "oi": 76,
-      "oiChg": 0,
+      "oi": 276,
+      "oiChg": 200,
       "iv": 18,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4758,11 +4758,11 @@
       "vol": 293,
       "avgVol": 30.6,
       "ratio": 9.58,
-      "oi": 156,
-      "oiChg": 0,
+      "oi": 359,
+      "oiChg": 203,
       "iv": 18,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4773,11 +4773,11 @@
       "vol": 973,
       "avgVol": 103.4,
       "ratio": 9.41,
-      "oi": 319,
-      "oiChg": 0,
+      "oi": 1223,
+      "oiChg": 904,
       "iv": 18,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4788,11 +4788,11 @@
       "vol": 245,
       "avgVol": 31.4,
       "ratio": 7.8,
-      "oi": 79,
-      "oiChg": 0,
+      "oi": 264,
+      "oiChg": 185,
       "iv": 17,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4803,11 +4803,11 @@
       "vol": 55,
       "avgVol": 2.6,
       "ratio": 5.5,
-      "oi": 52,
-      "oiChg": 0,
+      "oi": 104,
+      "oiChg": 52,
       "iv": 30,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4818,11 +4818,11 @@
       "vol": 1511,
       "avgVol": 342.4,
       "ratio": 4.41,
-      "oi": 1461,
-      "oiChg": 0,
+      "oi": 1066,
+      "oiChg": -395,
       "iv": 16,
       "ivChg": 3,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "📤 大戶平倉離場",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4833,8 +4833,8 @@
       "vol": 183,
       "avgVol": 56.3,
       "ratio": 3.25,
-      "oi": 352,
-      "oiChg": 0,
+      "oi": 331,
+      "oiChg": -21,
       "iv": 18,
       "ivChg": 0,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -4848,8 +4848,8 @@
       "vol": 89,
       "avgVol": 28.2,
       "ratio": 3.16,
-      "oi": 570,
-      "oiChg": 0,
+      "oi": 534,
+      "oiChg": -36,
       "iv": 17,
       "ivChg": 0,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -4863,11 +4863,11 @@
       "vol": 128,
       "avgVol": 41.8,
       "ratio": 3.06,
-      "oi": 337,
-      "oiChg": 0,
+      "oi": 396,
+      "oiChg": 59,
       "iv": 18,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4878,8 +4878,8 @@
       "vol": 630,
       "avgVol": 211.8,
       "ratio": 2.97,
-      "oi": 2710,
-      "oiChg": 0,
+      "oi": 2720,
+      "oiChg": 10,
       "iv": 16,
       "ivChg": 3,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -4893,11 +4893,11 @@
       "vol": 239,
       "avgVol": 83.9,
       "ratio": 2.85,
-      "oi": 321,
-      "oiChg": 0,
+      "oi": 449,
+      "oiChg": 128,
       "iv": 18,
       "ivChg": 2,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4908,11 +4908,11 @@
       "vol": 238,
       "avgVol": 84.8,
       "ratio": 2.81,
-      "oi": 731,
-      "oiChg": 0,
+      "oi": 884,
+      "oiChg": 153,
       "iv": 17,
       "ivChg": 0,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV持平"
     },
     {
@@ -4923,11 +4923,11 @@
       "vol": 926,
       "avgVol": 337.2,
       "ratio": 2.75,
-      "oi": 1623,
-      "oiChg": 0,
+      "oi": 1765,
+      "oiChg": 142,
       "iv": 17,
       "ivChg": 3,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4953,8 +4953,8 @@
       "vol": 76,
       "avgVol": 28.4,
       "ratio": 2.67,
-      "oi": 297,
-      "oiChg": 0,
+      "oi": 286,
+      "oiChg": -11,
       "iv": 19,
       "ivChg": 1,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -4968,11 +4968,11 @@
       "vol": 228,
       "avgVol": 87.4,
       "ratio": 2.61,
-      "oi": 954,
-      "oiChg": 0,
+      "oi": 1105,
+      "oiChg": 151,
       "iv": 18,
       "ivChg": 1,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4983,11 +4983,11 @@
       "vol": 1675,
       "avgVol": 682.3,
       "ratio": 2.45,
-      "oi": 2715,
-      "oiChg": 0,
+      "oi": 2940,
+      "oiChg": 225,
       "iv": 17,
       "ivChg": 5,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -4998,8 +4998,8 @@
       "vol": 105,
       "avgVol": 47.2,
       "ratio": 2.23,
-      "oi": 525,
-      "oiChg": 0,
+      "oi": 522,
+      "oiChg": -3,
       "iv": 23,
       "ivChg": 0,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5013,11 +5013,11 @@
       "vol": 1236,
       "avgVol": 648.2,
       "ratio": 1.91,
-      "oi": 2532,
-      "oiChg": 0,
+      "oi": 2630,
+      "oiChg": 98,
       "iv": 19,
       "ivChg": 7,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5028,8 +5028,8 @@
       "vol": 148,
       "avgVol": 86.2,
       "ratio": 1.72,
-      "oi": 373,
-      "oiChg": 0,
+      "oi": 349,
+      "oiChg": -24,
       "iv": 17,
       "ivChg": 1,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5043,11 +5043,11 @@
       "vol": 819,
       "avgVol": 499.7,
       "ratio": 1.64,
-      "oi": 1758,
-      "oiChg": 0,
+      "oi": 1838,
+      "oiChg": 80,
       "iv": 21,
       "ivChg": 8,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5058,8 +5058,8 @@
       "vol": 52,
       "avgVol": 33.2,
       "ratio": 1.57,
-      "oi": 167,
-      "oiChg": 0,
+      "oi": 185,
+      "oiChg": 18,
       "iv": 19,
       "ivChg": 1,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5073,11 +5073,11 @@
       "vol": 645,
       "avgVol": 459.3,
       "ratio": 1.4,
-      "oi": 1469,
-      "oiChg": 0,
+      "oi": 1407,
+      "oiChg": -62,
       "iv": 20,
       "ivChg": 4,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "📤 大戶平倉離場",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5088,11 +5088,11 @@
       "vol": 700,
       "avgVol": 509.8,
       "ratio": 1.37,
-      "oi": 1886,
-      "oiChg": 0,
+      "oi": 2055,
+      "oiChg": 169,
       "iv": 18,
       "ivChg": 3,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5103,11 +5103,11 @@
       "vol": 398,
       "avgVol": 292.5,
       "ratio": 1.36,
-      "oi": 893,
-      "oiChg": 0,
+      "oi": 630,
+      "oiChg": -263,
       "iv": 24,
       "ivChg": 10,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "📤 大戶平倉離場",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5118,8 +5118,8 @@
       "vol": 64,
       "avgVol": 48.2,
       "ratio": 1.33,
-      "oi": 174,
-      "oiChg": 0,
+      "oi": 192,
+      "oiChg": 18,
       "iv": 18,
       "ivChg": 2,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5133,11 +5133,11 @@
       "vol": 446,
       "avgVol": 348.2,
       "ratio": 1.28,
-      "oi": 1053,
-      "oiChg": 0,
+      "oi": 1253,
+      "oiChg": 200,
       "iv": 23,
       "ivChg": 5,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5148,11 +5148,11 @@
       "vol": 578,
       "avgVol": 455.0,
       "ratio": 1.27,
-      "oi": 739,
-      "oiChg": 0,
+      "oi": 926,
+      "oiChg": 187,
       "iv": 17,
       "ivChg": 7,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5163,11 +5163,11 @@
       "vol": 368,
       "avgVol": 291.8,
       "ratio": 1.26,
-      "oi": 1387,
-      "oiChg": 0,
+      "oi": 1731,
+      "oiChg": 344,
       "iv": 29,
       "ivChg": 8,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5178,8 +5178,8 @@
       "vol": 99,
       "avgVol": 96.1,
       "ratio": 1.03,
-      "oi": 598,
-      "oiChg": 0,
+      "oi": 611,
+      "oiChg": 13,
       "iv": 17,
       "ivChg": 1,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5193,8 +5193,8 @@
       "vol": 66,
       "avgVol": 65.5,
       "ratio": 1.01,
-      "oi": 512,
-      "oiChg": 0,
+      "oi": 553,
+      "oiChg": 41,
       "iv": 21,
       "ivChg": 0,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5208,8 +5208,8 @@
       "vol": 65,
       "avgVol": 86.5,
       "ratio": 0.75,
-      "oi": 240,
-      "oiChg": 0,
+      "oi": 249,
+      "oiChg": 9,
       "iv": 18,
       "ivChg": 1,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5223,11 +5223,11 @@
       "vol": 59,
       "avgVol": 86.1,
       "ratio": 0.69,
-      "oi": 432,
-      "oiChg": 0,
+      "oi": 484,
+      "oiChg": 52,
       "iv": 40,
       "ivChg": 21,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "🔥 真大戶新開倉",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5238,8 +5238,8 @@
       "vol": 64,
       "avgVol": 102.9,
       "ratio": 0.62,
-      "oi": 635,
-      "oiChg": 0,
+      "oi": 646,
+      "oiChg": 11,
       "iv": 19,
       "ivChg": 0,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5253,11 +5253,11 @@
       "vol": 108,
       "avgVol": 200.5,
       "ratio": 0.54,
-      "oi": 1483,
-      "oiChg": 0,
+      "oi": 1422,
+      "oiChg": -61,
       "iv": 37,
       "ivChg": 19,
-      "actionTag": "🔄 即日鮮 / 轉倉",
+      "actionTag": "📤 大戶平倉離場",
       "ivHint": "IV↑ 偏向主動買入"
     },
     {
@@ -5268,8 +5268,8 @@
       "vol": 94,
       "avgVol": 213.5,
       "ratio": 0.44,
-      "oi": 703,
-      "oiChg": 0,
+      "oi": 728,
+      "oiChg": 25,
       "iv": 25,
       "ivChg": 10,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5283,8 +5283,8 @@
       "vol": 64,
       "avgVol": 171.5,
       "ratio": 0.37,
-      "oi": 660,
-      "oiChg": 0,
+      "oi": 661,
+      "oiChg": 1,
       "iv": 18,
       "ivChg": 5,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5298,8 +5298,8 @@
       "vol": 51,
       "avgVol": 183.8,
       "ratio": 0.28,
-      "oi": 699,
-      "oiChg": 0,
+      "oi": 716,
+      "oiChg": 17,
       "iv": 29,
       "ivChg": 13,
       "actionTag": "🔄 即日鮮 / 轉倉",
@@ -5313,8 +5313,8 @@
       "vol": 102,
       "avgVol": 513.3,
       "ratio": 0.2,
-      "oi": 1080,
-      "oiChg": 0,
+      "oi": 1078,
+      "oiChg": -2,
       "iv": 24,
       "ivChg": 4,
       "actionTag": "🔄 即日鮮 / 轉倉",
